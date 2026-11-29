@@ -16,6 +16,14 @@ def _normalise_database_url(url: str) -> str:
     return url
 
 
+def _default_database_url() -> str:
+    """Use bundled SQLite DB out of the box if present, otherwise MySQL default."""
+    bundled_sqlite = BASE_DIR / "campushire.db"
+    if bundled_sqlite.exists():
+        return f"sqlite:///{bundled_sqlite.as_posix()}"
+    return "mysql+pymysql://campushire:campushire_dev@127.0.0.1:3306/campushire?charset=utf8mb4"
+
+
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-change-me")
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "dev-jwt-secret-change-me")
@@ -23,10 +31,7 @@ class Config:
     JWT_TOKEN_LOCATION = ["headers"]
 
     SQLALCHEMY_DATABASE_URI = _normalise_database_url(
-        os.getenv(
-            "DATABASE_URL",
-            "mysql+pymysql://campushire:campushire_dev@127.0.0.1:3306/campushire?charset=utf8mb4",
-        )
+        os.getenv("DATABASE_URL") or _default_database_url()
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {"pool_pre_ping": True, "pool_recycle": 280}

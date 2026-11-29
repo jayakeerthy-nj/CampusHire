@@ -807,14 +807,48 @@ def _build_applications_and_placements():
 APPLICATIONS, PLACEMENTS = _build_applications_and_placements()
 
 
+def _has_legacy_dataset() -> bool:
+    """Detect whether the database still holds the pre-BMSIT legacy demo dataset."""
+    return (
+        Company.query.filter_by(name="Technova Systems").first() is not None
+        and Company.query.filter_by(name="MacroHard").first() is None
+    )
+
+
+def ensure_bmsit_dataset() -> str | None:
+    """Ensure a fresh or legacy teammate database is populated with BMSIT AIML data.
+
+    - Creates tables and seeds if the database is empty.
+    - Automatically rebuilds if the old pre-BMSIT (Technova Systems) seed is detected.
+    - Leaves existing BMSIT AIML data (and any user additions) untouched.
+    """
+    from sqlalchemy import inspect
+
+    inspector = inspect(db.engine)
+    if not inspector.has_table("users"):
+        db.create_all()
+        return seed_data(reset=False)
+
+    if User.query.count() == 0:
+        return seed_data(reset=False)
+
+    if _has_legacy_dataset():
+        return seed_data(reset=True)
+
+    return None
+
+
 def seed_data(reset: bool = False) -> str:
     """Seed the database with BMSIT AIML data. Returns a human-readable summary."""
+    if not reset and _has_legacy_dataset():
+        reset = True
+
     if reset:
         db.drop_all()
         db.create_all()
 
     if User.query.filter_by(email="admin@campushire.edu").first() and not reset:
-        return "Database already contains demo data. Use `flask seed-reset` to rebuild it."
+        return "Database already contains BMSIT AIML demo data. Use `flask seed-reset` to rebuild it."
 
     created = {"students": 0, "companies": 0, "jobs": 0, "applications": 0, "placements": 0}
 

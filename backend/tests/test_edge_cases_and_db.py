@@ -94,7 +94,7 @@ def test_resume_upload_exceeding_max_size_returns_413(client, student_headers):
 
 
 def test_seed_data_consistency(app):
-    from app.seed import APPLICATIONS, COMPANIES, JOBS, PLACEMENTS, STUDENTS
+    from app.seed import APPLICATIONS, COMPANIES, JOBS, PLACEMENTS, STUDENTS, ensure_bmsit_dataset
 
     with app.app_context():
         summary = seed_data()
@@ -105,3 +105,41 @@ def test_seed_data_consistency(app):
         assert Application.query.count() == len(APPLICATIONS)
         assert PlacementResult.query.count() == len(PLACEMENTS)
         assert User.query.filter_by(role="admin").count() == 1
+        # Calling ensure_bmsit_dataset on an already-seeded BMSIT DB is a no-op
+        assert ensure_bmsit_dataset() is None
+
+
+def test_legacy_dataset_auto_upgrades_to_bmsit(app):
+    from app.extensions import db
+    from app.seed import ensure_bmsit_dataset
+
+    with app.app_context():
+        legacy_user = User(
+            email="talent@technova.com",
+            role="company",
+            full_name="Priya Raman",
+        )
+        legacy_user.set_password("Company@123")
+        db.session.add(legacy_user)
+        db.session.flush()
+        db.session.add(
+            Company(
+                user_id=legacy_user.id,
+                name="Technova Systems",
+                industry="Software Product",
+                contact_name="Priya Raman",
+                contact_email="talent@technova.com",
+            )
+        )
+        db.session.commit()
+
+        summary = ensure_bmsit_dataset()
+        assert summary is not None
+        assert Student.query.count() == 56
+        assert Company.query.filter_by(name="Technova Systems").first() is None
+        assert {c.name for c in Company.query.all()} == {
+            "MacroHard",
+            "Zintel",
+            "Yadav Infotech",
+            "New Udupi Group Of Hotels",
+        }

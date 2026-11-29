@@ -43,9 +43,20 @@ export const DEMO_FALLBACKS = {
   },
 };
 
+const LEGACY_DEMO_EMAILS = new Set([
+  "aarav.mehta@student.campushire.edu",
+  "talent@technova.com",
+]);
+
 function readStoredUser() {
   try {
-    return JSON.parse(localStorage.getItem(USER_KEY) || "null");
+    const parsed = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+    if (parsed?.email && LEGACY_DEMO_EMAILS.has(parsed.email.toLowerCase())) {
+      tokenStore.clear();
+      localStorage.removeItem(USER_KEY);
+      return null;
+    }
+    return parsed;
   } catch {
     return null;
   }

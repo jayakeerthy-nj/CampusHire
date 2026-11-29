@@ -250,17 +250,20 @@ The production configuration remains MySQL; SQLite is only a convenience for dem
 
 ## Demo accounts
 
-The seed creates 14 students, 8 companies, 13 jobs, 30 applications and 8 placements. Credentials are intentionally non-production and are shown on the login screen.
+The seed creates **56 BMSIT College (AIML branch)** students (`1BY22AI001`–`1BY22AI044` for Batch 2026 and `1BY23AI001`–`1BY23AI012` for Batch 2027), **4 companies** (**MacroHard**, **Zintel**, **Yadav Infotech**, and **New Udupi Group Of Hotels**), 11 jobs, 115 applications, and 37 published placements. Credentials are intentionally non-production and are shown on the login screen.
 
 | Role | Email | Password |
 | --- | --- | --- |
 | Placement officer | `admin@campushire.edu` | `Admin@123` |
-| Student | `aarav.mehta@student.campushire.edu` | `Student@123` |
-| Company | `talent@technova.com` | `Company@123` |
+| Student (BMSIT AIML) | `aarav.kulkarni@bmsit.in` | `Student@123` |
+| Company (MacroHard) | `talent@macrohard.com` | `Company@123` |
+| Company (Zintel) | `campus@zintel.com` | `Company@123` |
+| Company (Yadav Infotech) | `hr@yadavinfotech.in` | `Company@123` |
+| Company (New Udupi Group Of Hotels) | `careers@newudupihotels.in` | `Company@123` |
 
 Every seeded student uses `Student@123` and every seeded company uses `Company@123`. Seeded resumes are valid one-page PDFs stored under `backend/uploads/resumes/`.
 
-To restore a clean dataset at any time:
+When a teammate pulls the latest changes and starts `python run.py`, the backend automatically uses the bundled `backend/campushire.db` (if no `DATABASE_URL` is set) and automatically upgrades any legacy pre-BMSIT local database to the BMSIT AIML dataset. To manually restore a clean dataset at any time:
 
 ```bash
 flask --app run:app seed-reset
