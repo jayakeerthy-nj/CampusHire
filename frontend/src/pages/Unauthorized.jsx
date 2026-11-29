@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, GraduationCap, ShieldAlert } from "lucide-react";
+import { ArrowLeft, ShieldAlert } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import Button from "../components/ui/Button";
+import { CampusHireMark } from "../components/ui/BrandLogo";
 
 export default function Unauthorized() {
   const { user } = useAuth();
@@ -35,7 +36,7 @@ export default function Unauthorized() {
             to="/login"
             className="inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-slate-500 hover:text-slate-700"
           >
-            <GraduationCap size={14} /> CampusHire placement cloud
+            <CampusHireMark size={15} className="text-brand-400" /> CampusHire placement cloud
           </Link>
         </div>
       </div>

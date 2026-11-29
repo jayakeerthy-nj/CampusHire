@@ -1,14 +1,14 @@
-"""Realistic demonstration dataset for CampusHire.
+"""Realistic demonstration dataset for BMSIT College (AIML branch).
 
 Run with::
 
     flask seed           # only seeds an empty database
     flask seed-reset     # drops and recreates everything
 
-All demo credentials are intentionally non-production and are shown on the
-login screen. Secrets still come from environment variables.
+Includes 56 students from BMSIT (BMS Institute of Technology and Management,
+Bengaluru) — Artificial Intelligence & Machine Learning branch, and 4 recruiting
+partners: MacroHard, Zintel, Yadav Infotech, and New Udupi Group Of Hotels.
 """
-import random
 from datetime import timedelta
 from pathlib import Path
 
@@ -24,23 +24,24 @@ from .models import (
 )
 from .utils.time import utcnow
 
-random.seed(42)
+COLLEGE_NAME = "BMSIT — BMS Institute of Technology & Management, Bengaluru"
+AIML_DEPT = "Artificial Intelligence & Machine Learning"
 
 STUDENT_PASSWORD = "Student@123"
 COMPANY_PASSWORD = "Company@123"
 ADMIN_PASSWORD = "Admin@123"
 
 
-def _resume_pdf(name: str, department: str) -> bytes:
-    """Build a tiny valid one-page PDF so seeded resumes actually download."""
+def _resume_pdf(name: str, enrollment_no: str, department: str, grad_year: int) -> bytes:
+    """Build a valid one-page PDF so seeded resumes download and open cleanly."""
     lines = [
-        f"{name}",
-        f"{department} | CampusHire Demo Resume",
-        "Email: student@campushire.edu | Phone: +91 90000 00000",
-        "Skills: Problem solving, communication, teamwork",
-        "Education: B.Tech, Class of 2026",
+        f"{name} ({enrollment_no})",
+        f"{department} | BMSIT, Bengaluru",
+        f"Email: {_split_name(name)}@bmsit.in | B.E. Class of {grad_year}",
+        "Skills: Python, Machine Learning, Deep Learning, SQL, Git",
+        "Projects: Campus AI Assistant, Predictive Analytics Pipeline",
     ]
-    text = "BT /F1 18 Tf 72 730 Td (" + lines[0] + ") Tj ET\n"
+    text = "BT /F1 16 Tf 72 730 Td (" + lines[0].replace("(", "\\(").replace(")", "\\)") + ") Tj ET\n"
     y = 700
     for line in lines[1:]:
         safe = line.replace("(", "\\(").replace(")", "\\)")
@@ -75,619 +76,739 @@ def _resume_pdf(name: str, department: str) -> bytes:
     return header + body + xref + trailer
 
 
+def _split_name(full_name: str) -> str:
+    return ".".join(full_name.lower().split())
+
+
+_SKILL_TRACKS = [
+    ["Python", "PyTorch", "LLMs", "LangChain", "FastAPI", "Docker"],
+    ["Python", "TensorFlow", "Computer Vision", "OpenCV", "C++", "ONNX"],
+    ["Python", "Scikit-learn", "NLP", "Hugging Face", "SQL", "AWS"],
+    ["Python", "MLOps", "Kubernetes", "Docker", "PostgreSQL", "Git"],
+    ["Python", "React", "Node.js", "SQL", "FastAPI", "Tailwind CSS"],
+    ["Python", "Pandas", "Power BI", "SQL", "Tableau", "Statistics"],
+    ["C++", "CUDA", "PyTorch", "TensorRT", "Linux", "Embedded AI"],
+    ["Python", "Time Series", "Forecasting", "SQL", "Excel", "Streamlit"],
+]
+
+_BIOS = [
+    "Final-year AIML student at BMSIT focused on applied generative AI and production inference systems.",
+    "BMSIT AIML undergraduate passionate about computer vision, edge deployment, and neural optimization.",
+    "Machine learning enthusiast from BMSIT building reliable NLP and retrieval-augmented pipelines.",
+    "Full-stack AI builder at BMSIT bridging modern web applications with scalable ML APIs.",
+    "Data-driven AIML student at BMSIT specialising in predictive analytics, forecasting, and BI dashboards.",
+    "Systems-oriented AIML engineer at BMSIT exploring quantized models, compilers, and hardware acceleration.",
+    "Pre-final year AIML student at BMSIT eager to apply deep learning fundamentals to real-world products.",
+    "BMSIT AIML problem solver with hands-on experience in hackathon prototypes and Kaggle competitions.",
+]
+
+# 56 BMSIT College AIML students:
+#   - 44 final-year students (Batch 2026: 1BY22AI001 .. 1BY22AI044)
+#   - 12 pre-final-year students (Batch 2027: 1BY23AI001 .. 1BY23AI012)
+_STUDENT_SPECS = [
+    # (name, enrollment_no, cgpa, backlogs, graduation_year)
+    ("Aarav Kulkarni", "1BY22AI001", 9.4, 0, 2026),
+    ("Diya Hegde", "1BY22AI002", 9.2, 0, 2026),
+    ("Rohan Deshpande", "1BY22AI003", 9.1, 0, 2026),
+    ("Ananya Shetty", "1BY22AI004", 9.0, 0, 2026),
+    ("Ishita Rao", "1BY22AI005", 9.5, 0, 2026),
+    ("Karthik Gowda", "1BY22AI006", 8.9, 0, 2026),
+    ("Sneha Kamath", "1BY22AI007", 8.8, 0, 2026),
+    ("Vivaan Joshi", "1BY22AI008", 8.7, 0, 2026),
+    ("Meera Nair", "1BY22AI009", 8.6, 0, 2026),
+    ("Pranav Bhat", "1BY22AI010", 8.6, 0, 2026),
+    ("Aditi Pai", "1BY22AI011", 8.5, 0, 2026),
+    ("Siddharth Shenoy", "1BY22AI012", 8.5, 0, 2026),
+    ("Kavya Murthy", "1BY22AI013", 8.4, 0, 2026),
+    ("Nikhil Acharya", "1BY22AI014", 8.3, 0, 2026),
+    ("Tanvi Menon", "1BY22AI015", 8.3, 0, 2026),
+    ("Arjun Reddy", "1BY22AI016", 8.2, 0, 2026),
+    ("Shreya Iyengar", "1BY22AI017", 8.1, 0, 2026),
+    ("Devansh Verma", "1BY22AI018", 8.1, 0, 2026),
+    ("Nandini Krishnan", "1BY22AI019", 8.0, 0, 2026),
+    ("Varun Patil", "1BY22AI020", 8.0, 0, 2026),
+    ("Riya Kulkarni", "1BY22AI021", 7.9, 0, 2026),
+    ("Abhishek Sharma", "1BY22AI022", 7.8, 0, 2026),
+    ("Pooja Subramanian", "1BY22AI023", 7.8, 0, 2026),
+    ("Harsha Vardhan", "1BY22AI024", 7.7, 0, 2026),
+    ("Nisha Agarwal", "1BY22AI025", 7.7, 0, 2026),
+    ("Tejas Prasad", "1BY22AI026", 7.6, 0, 2026),
+    ("Sahana Ramesh", "1BY22AI027", 7.6, 0, 2026),
+    ("Akash Chandra", "1BY22AI028", 7.5, 0, 2026),
+    ("Bhavana Mohan", "1BY22AI029", 7.5, 0, 2026),
+    ("Chirag Patel", "1BY22AI030", 7.4, 1, 2026),
+    ("Deepika Srinivasan", "1BY22AI031", 7.4, 0, 2026),
+    ("Gaurav Tiwari", "1BY22AI032", 7.3, 0, 2026),
+    ("Harshita Gupta", "1BY22AI033", 7.2, 1, 2026),
+    ("Jayant Malhotra", "1BY22AI034", 7.2, 0, 2026),
+    ("Keerthana Raj", "1BY22AI035", 7.1, 0, 2026),
+    ("Manish Choudhary", "1BY22AI036", 7.0, 1, 2026),
+    ("Nivedita Das", "1BY22AI037", 7.0, 0, 2026),
+    ("Omkar Jadhav", "1BY22AI038", 6.9, 1, 2026),
+    ("Pallavi Venkatesh", "1BY22AI039", 6.8, 0, 2026),
+    ("Raghavendra Naik", "1BY22AI040", 6.8, 1, 2026),
+    ("Sakshi Bansal", "1BY22AI041", 6.7, 0, 2026),
+    ("Tarun Kumar", "1BY22AI042", 6.6, 2, 2026),
+    ("Utkarsh Mishra", "1BY22AI043", 6.4, 2, 2026),
+    ("Vinayak Nayak", "1BY22AI044", 6.2, 3, 2026),
+    # Pre-final year AIML cohort (Batch 2027)
+    ("Aishwarya Kulkarni", "1BY23AI001", 9.1, 0, 2027),
+    ("Dhruv Kashyap", "1BY23AI002", 8.8, 0, 2027),
+    ("Esha Chatterjee", "1BY23AI003", 8.5, 0, 2027),
+    ("Farhan Siddiqui", "1BY23AI004", 8.3, 0, 2027),
+    ("Gayathri Pillai", "1BY23AI005", 8.1, 0, 2027),
+    ("Hrithik Sahu", "1BY23AI006", 7.9, 0, 2027),
+    ("Jahnavi Reddy", "1BY23AI007", 7.7, 0, 2027),
+    ("Kunal Bhardwaj", "1BY23AI008", 7.5, 1, 2027),
+    ("Lavanya Prakash", "1BY23AI009", 7.3, 0, 2027),
+    ("Mohit Saxena", "1BY23AI010", 7.1, 1, 2027),
+    ("Neha Kulkarni", "1BY23AI011", 6.8, 1, 2027),
+    ("Parthiv Ghosh", "1BY23AI012", 6.5, 2, 2027),
+]
+
 STUDENTS = [
     {
-        "name": "Aarav Mehta",
-        "enrollment_no": "CS21B001",
-        "department": "Computer Science",
-        "cgpa": 8.9,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["Python", "React", "SQL", "Docker"],
-        "bio": "Full-stack developer with a focus on clean APIs and intuitive interfaces.",
-    },
-    {
-        "name": "Diya Sharma",
-        "enrollment_no": "IT21B014",
-        "department": "Information Technology",
-        "cgpa": 8.4,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["Java", "Spring Boot", "MySQL", "REST APIs"],
-        "bio": "Backend enthusiast who enjoys designing reliable, well-tested services.",
-    },
-    {
-        "name": "Rohan Iyer",
-        "enrollment_no": "CS21B022",
-        "department": "Computer Science",
-        "cgpa": 7.8,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["Python", "Flask", "Pandas", "Docker"],
-        "bio": "Data-minded engineer building practical automation tools.",
-    },
-    {
-        "name": "Ananya Nair",
-        "enrollment_no": "EC21B007",
-        "department": "Electronics & Communication",
-        "cgpa": 8.1,
-        "backlogs": 1,
-        "graduation_year": 2026,
-        "skills": ["Embedded C", "IoT", "Python", "MATLAB"],
-        "bio": "Embedded systems enthusiast with hands-on IoT project experience.",
-    },
-    {
-        "name": "Kabir Singh",
-        "enrollment_no": "ME21B031",
-        "department": "Mechanical Engineering",
-        "cgpa": 7.2,
-        "backlogs": 2,
-        "graduation_year": 2026,
-        "skills": ["AutoCAD", "SolidWorks", "MATLAB"],
-        "bio": "Design and manufacturing intern with a passion for sustainable mobility.",
-    },
-    {
-        "name": "Ishita Rao",
-        "enrollment_no": "IT21B003",
-        "department": "Information Technology",
-        "cgpa": 9.1,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["React", "TypeScript", "Node.js", "Figma"],
-        "bio": "Product-focused frontend engineer who cares about accessibility.",
-    },
-    {
-        "name": "Aditya Verma",
-        "enrollment_no": "CS21B044",
-        "department": "Computer Science",
-        "cgpa": 6.7,
-        "backlogs": 1,
-        "graduation_year": 2026,
-        "skills": ["C++", "Data Structures", "Git"],
-        "bio": "Competitive programmer strengthening my systems fundamentals.",
-    },
-    {
-        "name": "Sneha Kulkarni",
-        "enrollment_no": "EC21B019",
-        "department": "Electronics & Communication",
-        "cgpa": 7.9,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["Verilog", "MATLAB", "Python", "Robotics"],
-        "bio": "Hardware-software interface engineer with a robotics capstone.",
-    },
-    {
-        "name": "Arjun Menon",
-        "enrollment_no": "EE21B011",
-        "department": "Electrical Engineering",
-        "cgpa": 7.4,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["Power Systems", "Python", "PLC", "SCADA"],
-        "bio": "Interested in smart grids and industrial automation.",
-    },
-    {
-        "name": "Meera Joshi",
-        "enrollment_no": "CE21B005",
-        "department": "Civil Engineering",
-        "cgpa": 8.0,
-        "backlogs": 0,
-        "graduation_year": 2026,
-        "skills": ["AutoCAD", "STAAD Pro", "Project Management"],
-        "bio": "Sustainable infrastructure enthusiast with site internship experience.",
-    },
-    {
-        "name": "Vivaan Desai",
-        "enrollment_no": "CS22B009",
-        "department": "Computer Science",
-        "cgpa": 8.6,
-        "backlogs": 0,
-        "graduation_year": 2027,
-        "skills": ["Go", "Kubernetes", "AWS", "Terraform"],
-        "bio": "Cloud-native developer building side projects on Kubernetes.",
-    },
-    {
-        "name": "Tara Gupta",
-        "enrollment_no": "IT22B021",
-        "department": "Information Technology",
-        "cgpa": 7.5,
-        "backlogs": 1,
-        "graduation_year": 2027,
-        "skills": ["SQL", "Power BI", "Excel", "Python"],
-        "bio": "Aspiring business analyst who enjoys turning data into decisions.",
-    },
-    {
-        "name": "Neil Kapoor",
-        "enrollment_no": "ME22B016",
-        "department": "Mechanical Engineering",
-        "cgpa": 6.9,
-        "backlogs": 3,
-        "graduation_year": 2027,
-        "skills": ["CAD", "Manufacturing", "Lean Six Sigma"],
-        "bio": "Hands-on manufacturing intern exploring operations roles.",
-    },
-    {
-        "name": "Zoya Khan",
-        "enrollment_no": "CS22B033",
-        "department": "Computer Science",
-        "cgpa": 8.2,
-        "backlogs": 0,
-        "graduation_year": 2027,
-        "skills": ["Python", "Machine Learning", "TensorFlow", "SQL"],
-        "bio": "ML practitioner focused on responsible, explainable models.",
-    },
+        "name": name,
+        "enrollment_no": usn,
+        "department": AIML_DEPT,
+        "cgpa": cgpa,
+        "backlogs": backlogs,
+        "graduation_year": grad_year,
+        "skills": _SKILL_TRACKS[idx % len(_SKILL_TRACKS)],
+        "bio": _BIOS[idx % len(_BIOS)],
+    }
+    for idx, (name, usn, cgpa, backlogs, grad_year) in enumerate(_STUDENT_SPECS)
 ]
 
 COMPANIES = [
     {
-        "name": "Technova Systems",
-        "industry": "Software Product",
-        "description": "Technova builds developer productivity platforms used by engineering teams across 30 countries. We are a product-first company with a strong engineering culture.",
-        "website": "https://technova.example.com",
+        "name": "MacroHard",
+        "industry": "Enterprise Software & AI",
+        "description": (
+            "MacroHard builds enterprise cloud infrastructure, developer copilots, and large-scale "
+            "applied AI platforms. Our Bengaluru R&D hub partners closely with BMSIT AIML talent."
+        ),
+        "website": "https://macrohard.example.com",
         "location": "Bengaluru, Karnataka",
-        "contact_name": "Priya Raman",
-        "contact_email": "talent@technova.com",
-        "contact_phone": "+91 80 4123 8890",
+        "contact_name": "Siddharth Rao",
+        "contact_email": "talent@macrohard.com",
+        "contact_phone": "+91 80 4412 9000",
         "recruitment_status": "Actively Hiring",
     },
     {
-        "name": "FinEdge Capital",
-        "industry": "Financial Services",
-        "description": "A technology-led investment firm modernising wealth management for young professionals.",
-        "website": "https://finedge.example.com",
-        "location": "Mumbai, Maharashtra",
-        "contact_name": "Rahul Bose",
-        "contact_email": "careers@finedge.capital",
-        "contact_phone": "+91 22 6789 4410",
+        "name": "Zintel",
+        "industry": "Semiconductors & AI Hardware",
+        "description": (
+            "Zintel designs neural processing units (NPUs), edge-inference accelerators, and ML compiler "
+            "toolchains powering autonomous devices and data-centre inference workloads."
+        ),
+        "website": "https://zintel.example.com",
+        "location": "Bengaluru, Karnataka",
+        "contact_name": "Meenakshi Sundaram",
+        "contact_email": "campus@zintel.com",
+        "contact_phone": "+91 80 4718 3300",
         "recruitment_status": "Actively Hiring",
     },
     {
-        "name": "CloudSphere Technologies",
-        "industry": "Cloud Infrastructure",
-        "description": "CloudSphere helps enterprises modernise their infrastructure with secure, observable cloud platforms.",
-        "website": "https://cloudsphere.example.com",
-        "location": "Hyderabad, Telangana",
-        "contact_name": "Neha Varma",
-        "contact_email": "hiring@cloudsphere.io",
-        "contact_phone": "+91 40 3344 7788",
+        "name": "Yadav Infotech",
+        "industry": "IT Services & AI Consulting",
+        "description": (
+            "Yadav Infotech is a high-growth Bengaluru technology consultancy delivering production ML "
+            "pipelines, enterprise analytics portals, and full-stack digital transformation for global clients."
+        ),
+        "website": "https://yadavinfotech.example.in",
+        "location": "Bengaluru, Karnataka",
+        "contact_name": "Rajesh Yadav",
+        "contact_email": "hr@yadavinfotech.in",
+        "contact_phone": "+91 80 2856 4410",
         "recruitment_status": "Actively Hiring",
     },
     {
-        "name": "Lumina Analytics",
-        "industry": "Data & Analytics",
-        "description": "Lumina turns messy operational data into decision-ready dashboards for retail and logistics teams.",
-        "website": "https://luminaanalytics.example.com",
-        "location": "Pune, Maharashtra",
-        "contact_name": "Sanjay Patel",
-        "contact_email": "people@luminaanalytics.com",
-        "contact_phone": "+91 20 4455 1122",
-        "recruitment_status": "Actively Hiring",
-    },
-    {
-        "name": "Vertex Robotics",
-        "industry": "Robotics & Automation",
-        "description": "Vertex designs autonomous mobile robots for warehouses and precision agriculture.",
-        "website": "https://vertexrobotics.example.in",
-        "location": "Chennai, Tamil Nadu",
-        "contact_name": "Lakshmi Narayanan",
-        "contact_email": "hr@vertexrobotics.in",
-        "contact_phone": "+91 44 2233 9090",
-        "recruitment_status": "Actively Hiring",
-    },
-    {
-        "name": "OrbitPay",
-        "industry": "Fintech",
-        "description": "OrbitPay builds inclusive payment infrastructure for small merchants across India.",
-        "website": "https://orbitpay.example.com",
-        "location": "Gurugram, Haryana",
-        "contact_name": "Ayesha Siddiqui",
-        "contact_email": "talent@orbitpay.com",
-        "contact_phone": "+91 124 556 7788",
-        "recruitment_status": "Actively Hiring",
-    },
-    {
-        "name": "Nimbus Health",
-        "industry": "Healthcare Technology",
-        "description": "Nimbus Health digitises patient journeys for mid-sized hospitals with a focus on reliability and privacy.",
-        "website": "https://nimbushealth.example.com",
-        "location": "Kochi, Kerala",
-        "contact_name": "Dr. Anil Thomas",
-        "contact_email": "careers@nimbushealth.com",
-        "contact_phone": "+91 484 220 3344",
-        "recruitment_status": "Paused",
-    },
-    {
-        "name": "GreenGrid Energy",
-        "industry": "Renewable Energy",
-        "description": "GreenGrid develops distributed solar and storage projects for campuses and industrial parks.",
-        "website": "https://greengrid.example.energy",
-        "location": "Ahmedabad, Gujarat",
-        "contact_name": "Kavita Shah",
-        "contact_email": "jobs@greengrid.energy",
-        "contact_phone": "+91 79 6611 2200",
+        "name": "New Udupi Group Of Hotels",
+        "industry": "Hospitality & Smart Operations",
+        "description": (
+            "New Udupi Group Of Hotels is a premier South Indian hospitality brand modernising "
+            "multi-property demand forecasting, smart kitchen inventory, guest personalisation, and "
+            "dynamic revenue management using applied data science."
+        ),
+        "website": "https://newudupihotels.example.in",
+        "location": "Bengaluru, Karnataka",
+        "contact_name": "Prashanth Bhat",
+        "contact_email": "careers@newudupihotels.in",
+        "contact_phone": "+91 80 2334 7720",
         "recruitment_status": "Actively Hiring",
     },
 ]
 
 JOBS = [
     {
-        "company": "Technova Systems",
-        "title": "Software Engineer",
-        "description": "Join the core platform team to build scalable services and polished developer experiences. You will own features end to end, from design review to production monitoring.",
+        "company": "MacroHard",
+        "title": "Applied AI Engineer",
+        "description": (
+            "Build and evaluate production LLM workflows, retrieval pipelines, and intelligent developer "
+            "assistants for MacroHard Cloud. Own model evaluation harnesses end to end."
+        ),
         "responsibilities": [
-            "Design and ship APIs used by thousands of developers",
-            "Write maintainable, well-tested code",
-            "Participate in design reviews and on-call rotations",
+            "Design low-latency retrieval and fine-tuning pipelines in PyTorch",
+            "Build automated offline and online evaluation benchmarks",
+            "Collaborate with platform engineers to ship reliable AI services",
+        ],
+        "job_type": "Full-time",
+        "work_mode": "Hybrid",
+        "location": "Bengaluru",
+        "package_lpa": 24.0,
+        "openings": 6,
+        "deadline_days": 22,
+        "status": "Open",
+        "eligibility": {
+            "min_cgpa": 8.5,
+            "max_backlogs": 0,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2026,
+            "requires_resume": True,
+            "additional_requirements": "Strong PyTorch/Python depth and at least one deployed AI project.",
+        },
+    },
+    {
+        "company": "MacroHard",
+        "title": "Software Development Engineer (ML Systems)",
+        "description": (
+            "Engineer distributed training telemetry, feature stores, and inference orchestration services "
+            "serving millions of daily enterprise requests."
+        ),
+        "responsibilities": [
+            "Ship high-throughput Python and Go microservices",
+            "Optimise model serving latency and GPU utilisation",
+            "Maintain automated CI/CD and observability dashboards",
         ],
         "job_type": "Full-time",
         "work_mode": "On-campus",
         "location": "Bengaluru",
-        "package_lpa": 18.0,
-        "openings": 6,
-        "deadline_days": 24,
+        "package_lpa": 18.5,
+        "openings": 8,
+        "deadline_days": 26,
         "status": "Open",
         "eligibility": {
-            "min_cgpa": 7.5,
+            "min_cgpa": 8.0,
             "max_backlogs": 0,
-            "allowed_branches": ["Computer Science", "Information Technology"],
+            "allowed_branches": [AIML_DEPT],
             "graduation_year": 2026,
             "requires_resume": True,
-            "additional_requirements": "Strong fundamentals in data structures and one backend language. Portfolio or GitHub preferred.",
+            "additional_requirements": "Solid DSA, operating systems, and REST/distributed systems fundamentals.",
         },
     },
     {
-        "company": "Technova Systems",
-        "title": "Backend Developer Intern",
-        "description": "A six-month internship on the identity and access team. High-performing interns receive a full-time offer.",
+        "company": "MacroHard",
+        "title": "AI Research Intern",
+        "description": (
+            "Six-month research engineering internship on MacroHard's multimodal reasoning team with "
+            "pre-placement offer (PPO) conversion for top performers."
+        ),
         "responsibilities": [
-            "Build internal services in Python",
-            "Write integration tests and documentation",
+            "Implement and benchmark experimental model architectures",
+            "Run ablations and publish internal technical reports",
         ],
         "job_type": "Internship",
         "work_mode": "Hybrid",
         "location": "Bengaluru",
-        "package_lpa": 6.0,
-        "openings": 4,
+        "package_lpa": 8.4,
+        "openings": 5,
         "deadline_days": 18,
+        "status": "Open",
+        "eligibility": {
+            "min_cgpa": 8.0,
+            "max_backlogs": 0,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2027,
+            "requires_resume": True,
+            "additional_requirements": "Open to BMSIT AIML 2027 batch with strong ML foundations.",
+        },
+    },
+    {
+        "company": "MacroHard",
+        "title": "Cloud Copilot Summer Intern",
+        "description": "Early-season summer internship cohort for enterprise copilot prompt evaluation.",
+        "responsibilities": [
+            "Curate evaluation datasets and guardrails",
+            "Automate latency and accuracy regressions",
+        ],
+        "job_type": "Internship",
+        "work_mode": "Hybrid",
+        "location": "Bengaluru",
+        "package_lpa": 7.5,
+        "openings": 3,
+        "deadline_days": -12,
+        "status": "Closed",
+        "eligibility": {
+            "min_cgpa": 8.2,
+            "max_backlogs": 0,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2026,
+            "requires_resume": True,
+            "additional_requirements": "Early-bird drive (applications closed).",
+        },
+    },
+    {
+        "company": "Zintel",
+        "title": "Edge AI & Compiler Engineer",
+        "description": (
+            "Optimise neural network graphs, INT8/FP8 quantization, and operator kernels for Zintel's "
+            "flagship edge AI silicon and ONNX runtime stack."
+        ),
+        "responsibilities": [
+            "Profile and quantize vision and transformer models for Zintel NPUs",
+            "Develop C++ and Python graph optimisation passes",
+            "Benchmark throughput and power envelopes on silicon boards",
+        ],
+        "job_type": "Full-time",
+        "work_mode": "On-campus",
+        "location": "Bengaluru",
+        "package_lpa": 20.0,
+        "openings": 5,
+        "deadline_days": 20,
+        "status": "Open",
+        "eligibility": {
+            "min_cgpa": 8.0,
+            "max_backlogs": 0,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2026,
+            "requires_resume": True,
+            "additional_requirements": "Comfortable with C++, Python, and ONNX/PyTorch internals.",
+        },
+    },
+    {
+        "company": "Zintel",
+        "title": "ML Validation & Inference Engineer",
+        "description": (
+            "Validate neural accelerator firmware and inference accuracy across computer vision and "
+            "speech workloads before silicon tape-out and customer SDK releases."
+        ),
+        "responsibilities": [
+            "Build automated model accuracy and performance validation suites",
+            "Debug numerical divergence across quantized layers",
+        ],
+        "job_type": "Full-time",
+        "work_mode": "Hybrid",
+        "location": "Bengaluru",
+        "package_lpa": 14.5,
+        "openings": 6,
+        "deadline_days": 25,
+        "status": "Open",
+        "eligibility": {
+            "min_cgpa": 7.5,
+            "max_backlogs": 0,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2026,
+            "requires_resume": True,
+            "additional_requirements": "Linux scripting and deep learning debugging skills.",
+        },
+    },
+    {
+        "company": "Zintel",
+        "title": "Silicon AI Intern",
+        "description": (
+            "Hands-on internship benchmarking transformer and CNN inference pipelines on Zintel "
+            "development kits at our Bengaluru hardware lab."
+        ),
+        "responsibilities": [
+            "Port open-source vision models to Zintel SDK",
+            "Document latency profiles and accuracy trade-offs",
+        ],
+        "job_type": "Internship",
+        "work_mode": "On-campus",
+        "location": "Bengaluru",
+        "package_lpa": 7.2,
+        "openings": 4,
+        "deadline_days": 16,
+        "status": "Open",
+        "eligibility": {
+            "min_cgpa": 7.5,
+            "max_backlogs": 1,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2027,
+            "requires_resume": True,
+            "additional_requirements": "Available on-site in Bengaluru for 6 months.",
+        },
+    },
+    {
+        "company": "Yadav Infotech",
+        "title": "Associate ML Engineer",
+        "description": (
+            "Deliver end-to-end supervised learning, document OCR, and predictive maintenance solutions "
+            "for enterprise clients across fintech, retail, and manufacturing."
+        ),
+        "responsibilities": [
+            "Clean datasets, engineer features, and train Scikit-learn/PyTorch models",
+            "Package ML models behind FastAPI microservices",
+            "Present sprint demos directly to client engineering leads",
+        ],
+        "job_type": "Full-time",
+        "work_mode": "On-campus",
+        "location": "Bengaluru",
+        "package_lpa": 9.5,
+        "openings": 14,
+        "deadline_days": 30,
         "status": "Open",
         "eligibility": {
             "min_cgpa": 7.0,
             "max_backlogs": 1,
-            "allowed_branches": ["Computer Science", "Information Technology"],
-            "graduation_year": 2027,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": 2026,
             "requires_resume": True,
-            "additional_requirements": "Available for a six-month in-office internship starting January.",
+            "additional_requirements": "Strong Python, SQL, and practical project delivery skills.",
         },
     },
     {
-        "company": "FinEdge Capital",
-        "title": "Graduate Trainee",
-        "description": "Rotational programme across engineering, product and operations for graduating students from all branches.",
+        "company": "Yadav Infotech",
+        "title": "Junior Full-Stack & Data Developer",
+        "description": (
+            "Build modern React dashboards, Flask/FastAPI backends, and automated ETL pipelines "
+            "supporting Yadav Infotech's enterprise analytics practice."
+        ),
         "responsibilities": [
-            "Rotate across three business pods",
-            "Ship a measurable process improvement each quarter",
+            "Develop responsive React interfaces and REST APIs",
+            "Write SQL reporting queries and automated test suites",
+        ],
+        "job_type": "Full-time",
+        "work_mode": "Hybrid",
+        "location": "Bengaluru",
+        "package_lpa": 7.5,
+        "openings": 12,
+        "deadline_days": 34,
+        "status": "Open",
+        "eligibility": {
+            "min_cgpa": 6.5,
+            "max_backlogs": 2,
+            "allowed_branches": [AIML_DEPT],
+            "graduation_year": None,
+            "requires_resume": False,
+            "additional_requirements": "Eager to learn full-stack engineering and cloud deployment.",
+        },
+    },
+    {
+        "company": "New Udupi Group Of Hotels",
+        "title": "Hospitality Data & Revenue Analyst",
+        "description": (
+            "Apply time-series forecasting and customer analytics across New Udupi Group Of Hotels' "
+            "properties to optimise room occupancy, dining demand, and procurement waste."
+        ),
+        "responsibilities": [
+            "Build seasonal occupancy and banquet demand forecasting models",
+            "Create executive Power BI dashboards for property general managers",
+            "Analyse guest feedback sentiment using NLP pipelines",
         ],
         "job_type": "Full-time",
         "work_mode": "On-campus",
-        "location": "Mumbai",
-        "package_lpa": 9.5,
-        "openings": 10,
-        "deadline_days": 30,
+        "location": "Bengaluru",
+        "package_lpa": 8.0,
+        "openings": 8,
+        "deadline_days": 28,
         "status": "Open",
         "eligibility": {
             "min_cgpa": 6.5,
             "max_backlogs": 1,
             "allowed_branches": [],
             "graduation_year": 2026,
-            "requires_resume": False,
-            "additional_requirements": "Excellent communication and analytical reasoning.",
+            "requires_resume": True,
+            "additional_requirements": "Strong SQL, Python/Excel analysis, and clear stakeholder communication.",
         },
     },
     {
-        "company": "CloudSphere Technologies",
-        "title": "Frontend Engineer",
-        "description": "Own the customer console experience using React and TypeScript. You will work closely with design and platform teams.",
+        "company": "New Udupi Group Of Hotels",
+        "title": "Smart Operations & Demand Forecasting Intern",
+        "description": (
+            "Work with our Bengaluru central operations analytics team on kitchen inventory prediction, "
+            "peak-hour staffing models, and digital loyalty personalisation."
+        ),
         "responsibilities": [
-            "Build accessible, responsive interfaces",
-            "Improve frontend performance and observability",
+            "Prototype daily ingredient demand models in Python",
+            "Track forecast accuracy across 12 flagship hotel outlets",
         ],
-        "job_type": "Full-time",
+        "job_type": "Internship",
         "work_mode": "Hybrid",
-        "location": "Hyderabad",
-        "package_lpa": 14.0,
-        "openings": 3,
-        "deadline_days": 21,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 7.0,
-            "max_backlogs": 0,
-            "allowed_branches": [
-                "Computer Science",
-                "Information Technology",
-                "Electronics & Communication",
-            ],
-            "graduation_year": 2026,
-            "requires_resume": True,
-            "additional_requirements": "Link to a deployed project or portfolio is required.",
-        },
-    },
-    {
-        "company": "Lumina Analytics",
-        "title": "Data Analyst",
-        "description": "Partner with retail clients to translate ambiguous questions into clear dashboards and recommendations.",
-        "responsibilities": [
-            "Write SQL and Python analysis",
-            "Build and maintain Power BI dashboards",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Pune",
-        "package_lpa": 10.5,
-        "openings": 4,
-        "deadline_days": 27,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 7.0,
-            "max_backlogs": 1,
-            "allowed_branches": [],
-            "graduation_year": None,
-            "requires_resume": True,
-            "additional_requirements": "Comfortable presenting insights to non-technical stakeholders.",
-        },
-    },
-    {
-        "company": "OrbitPay",
-        "title": "Risk Analyst",
-        "description": "Work with the risk team to detect fraud patterns and improve decision rules for merchant onboarding.",
-        "responsibilities": [
-            "Analyse transaction patterns",
-            "Document and tune risk rules",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Gurugram",
-        "package_lpa": 11.0,
-        "openings": 2,
-        "deadline_days": 15,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 7.2,
-            "max_backlogs": 1,
-            "allowed_branches": [
-                "Computer Science",
-                "Information Technology",
-                "Electronics & Communication",
-            ],
-            "graduation_year": 2026,
-            "requires_resume": True,
-            "additional_requirements": "Interest in fintech risk and statistical reasoning.",
-        },
-    },
-    {
-        "company": "Vertex Robotics",
-        "title": "Robotics Engineer",
-        "description": "Develop navigation and perception modules for autonomous warehouse robots.",
-        "responsibilities": [
-            "Prototype perception pipelines",
-            "Run field tests and document results",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Chennai",
-        "package_lpa": 12.0,
-        "openings": 3,
-        "deadline_days": 20,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 7.0,
-            "max_backlogs": 0,
-            "allowed_branches": [
-                "Electronics & Communication",
-                "Mechanical Engineering",
-                "Electrical Engineering",
-            ],
-            "graduation_year": 2026,
-            "requires_resume": True,
-            "additional_requirements": "Hands-on ROS or embedded robotics project required.",
-        },
-    },
-    {
-        "company": "Nimbus Health",
-        "title": "QA Engineer",
-        "description": "Ensure the reliability of patient-facing applications through thoughtful manual and automated testing.",
-        "responsibilities": [
-            "Write test plans and regression suites",
-            "Automate critical patient journeys",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Kochi",
-        "package_lpa": 7.5,
-        "openings": 5,
-        "deadline_days": 35,
+        "location": "Bengaluru",
+        "package_lpa": 5.4,
+        "openings": 6,
+        "deadline_days": 32,
         "status": "Open",
         "eligibility": {
             "min_cgpa": 6.0,
             "max_backlogs": 2,
             "allowed_branches": [],
-            "graduation_year": None,
+            "graduation_year": 2027,
             "requires_resume": False,
-            "additional_requirements": "Detail-oriented with strong written communication.",
-        },
-    },
-    {
-        "company": "Technova Systems",
-        "title": "Product Design Intern",
-        "description": "Work with senior designers on onboarding and activation experiences for the developer platform.",
-        "responsibilities": [
-            "Create wireframes and prototypes",
-            "Run usability sessions and synthesise findings",
-        ],
-        "job_type": "Internship",
-        "work_mode": "Remote",
-        "location": "Remote",
-        "package_lpa": 4.8,
-        "openings": 2,
-        "deadline_days": 12,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 6.5,
-            "max_backlogs": 1,
-            "allowed_branches": [],
-            "graduation_year": 2026,
-            "requires_resume": True,
-            "additional_requirements": "Portfolio with at least two end-to-end case studies.",
-        },
-    },
-    {
-        "company": "CloudSphere Technologies",
-        "title": "Cloud Engineer",
-        "description": "Build resilient infrastructure automation for multi-tenant cloud environments.",
-        "responsibilities": [
-            "Manage Kubernetes clusters with Terraform",
-            "Improve observability and incident response",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "Hybrid",
-        "location": "Hyderabad",
-        "package_lpa": 16.0,
-        "openings": 2,
-        "deadline_days": 26,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 7.8,
-            "max_backlogs": 0,
-            "allowed_branches": ["Computer Science", "Information Technology"],
-            "graduation_year": None,
-            "requires_resume": True,
-            "additional_requirements": "Linux fundamentals and one cloud certification preferred.",
-        },
-    },
-    {
-        "company": "FinEdge Capital",
-        "title": "Business Analyst",
-        "description": "Support the wealth advisory pod with market research, reporting and client insight generation.",
-        "responsibilities": [
-            "Prepare weekly performance reports",
-            "Model customer cohorts in Excel and SQL",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Mumbai",
-        "package_lpa": 8.5,
-        "openings": 3,
-        "deadline_days": 32,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 6.5,
-            "max_backlogs": 2,
-            "allowed_branches": [],
-            "graduation_year": 2026,
-            "requires_resume": False,
-            "additional_requirements": "Strong Excel and presentation skills.",
-        },
-    },
-    {
-        "company": "GreenGrid Energy",
-        "title": "Sustainability Analyst",
-        "description": "Quantify the impact of solar and storage projects and support project financing submissions.",
-        "responsibilities": [
-            "Build energy yield and carbon savings models",
-            "Prepare project documentation",
-        ],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Ahmedabad",
-        "package_lpa": 9.0,
-        "openings": 2,
-        "deadline_days": 28,
-        "status": "Open",
-        "eligibility": {
-            "min_cgpa": 7.0,
-            "max_backlogs": 1,
-            "allowed_branches": [],
-            "graduation_year": 2026,
-            "requires_resume": True,
-            "additional_requirements": "Interest in renewable energy and quantitative analysis.",
-        },
-    },
-    {
-        "company": "Technova Systems",
-        "title": "Android Developer",
-        "description": "Build the next generation of the Technova mobile companion app.",
-        "responsibilities": ["Ship Kotlin features", "Improve app startup performance"],
-        "job_type": "Full-time",
-        "work_mode": "On-campus",
-        "location": "Bengaluru",
-        "package_lpa": 15.0,
-        "openings": 2,
-        "deadline_days": -14,
-        "status": "Closed",
-        "eligibility": {
-            "min_cgpa": 7.5,
-            "max_backlogs": 0,
-            "allowed_branches": ["Computer Science", "Information Technology"],
-            "graduation_year": 2026,
-            "requires_resume": True,
-            "additional_requirements": "Published Android app preferred.",
+            "additional_requirements": "Curious about applying ML to real-world hospitality operations.",
         },
     },
 ]
 
-# (student enrollment, company, job title, status, days ago, recruiter note)
-APPLICATIONS = [
-    ("CS21B001", "Technova Systems", "Software Engineer", "Selected", 92, "Outstanding system design discussion."),
-    ("CS21B001", "CloudSphere Technologies", "Cloud Engineer", "Interview", 24, "Technical round scheduled for next week."),
-    ("CS21B001", "FinEdge Capital", "Graduate Trainee", "Rejected", 70, "Strong profile but limited finance exposure."),
-    ("IT21B014", "FinEdge Capital", "Graduate Trainee", "Selected", 88, "Excellent analytical case presentation."),
-    ("IT21B014", "Technova Systems", "Software Engineer", "Under Review", 12, None),
-    ("IT21B014", "OrbitPay", "Risk Analyst", "Applied", 5, None),
-    ("CS21B022", "Lumina Analytics", "Data Analyst", "Selected", 80, "Great SQL depth and clear communication."),
-    ("CS21B022", "FinEdge Capital", "Graduate Trainee", "Rejected", 60, "Role requires stronger financial modelling."),
-    ("EC21B007", "OrbitPay", "Risk Analyst", "Selected", 75, "Strong quantitative reasoning."),
-    ("EC21B007", "Vertex Robotics", "Robotics Engineer", "Shortlisted", 10, "Portfolio shortlisted for technical review."),
-    ("EC21B007", "Nimbus Health", "QA Engineer", "Applied", 4, None),
-    ("ME21B031", "GreenGrid Energy", "Sustainability Analyst", "Under Review", 9, None),
-    ("ME21B031", "Nimbus Health", "QA Engineer", "Rejected", 40, "Not enough testing experience."),
-    ("IT21B003", "CloudSphere Technologies", "Frontend Engineer", "Selected", 78, "Exceptional frontend portfolio."),
-    ("IT21B003", "Technova Systems", "Software Engineer", "Interview", 18, "Moved to final panel."),
-    ("CS21B044", "FinEdge Capital", "Graduate Trainee", "Applied", 6, None),
-    ("CS21B044", "Nimbus Health", "QA Engineer", "Under Review", 8, None),
-    ("EC21B019", "Vertex Robotics", "Robotics Engineer", "Selected", 72, "Strong ROS project and field test results."),
-    ("EC21B019", "CloudSphere Technologies", "Cloud Engineer", "Applied", 3, None),
-    ("EE21B011", "GreenGrid Energy", "Sustainability Analyst", "Shortlisted", 11, "Shortlisted for panel interview."),
-    ("EE21B011", "Nimbus Health", "QA Engineer", "Applied", 2, None),
-    ("CE21B005", "FinEdge Capital", "Business Analyst", "Interview", 14, "Final round with business head."),
-    ("CE21B005", "GreenGrid Energy", "Sustainability Analyst", "Applied", 1, None),
-    ("CS22B009", "CloudSphere Technologies", "Cloud Engineer", "Selected", 65, "Strong Kubernetes and Terraform depth."),
-    ("CS22B009", "Technova Systems", "Backend Developer Intern", "Under Review", 7, None),
-    ("IT22B021", "Nimbus Health", "QA Engineer", "Selected", 58, "Detail-oriented with excellent test documentation."),
-    ("IT22B021", "Lumina Analytics", "Data Analyst", "Applied", 3, None),
-    ("CS22B033", "Lumina Analytics", "Data Analyst", "Interview", 16, "ML case study presentation scheduled."),
-    ("CS22B033", "OrbitPay", "Risk Analyst", "Applied", 2, None),
-    ("ME22B016", "GreenGrid Energy", "Sustainability Analyst", "Applied", 5, None),
-]
 
-# (student enrollment, company, job, offer days ago, notes)
-PLACEMENTS = [
-    ("CS21B001", "Technova Systems", "Software Engineer", 88, "Accepted offer for the platform team."),
-    ("IT21B014", "FinEdge Capital", "Graduate Trainee", 84, "Joining the wealth advisory rotation."),
-    ("CS21B022", "Lumina Analytics", "Data Analyst", 76, "Offer accepted after final round."),
-    ("EC21B007", "OrbitPay", "Risk Analyst", 71, "Accepted risk analytics role."),
-    ("IT21B003", "CloudSphere Technologies", "Frontend Engineer", 74, "Accepted frontend offer."),
-    ("EC21B019", "Vertex Robotics", "Robotics Engineer", 68, "Accepted robotics engineering offer."),
-    ("CS22B009", "CloudSphere Technologies", "Cloud Engineer", 60, "Accepted cloud engineering offer."),
-    ("IT22B021", "Nimbus Health", "QA Engineer", 52, "Accepted QA engineering offer."),
-]
+def _build_applications_and_placements():
+    """Construct deterministic, eligibility-compliant applications and offers.
+
+    Every application respects the target job's CGPA, backlog, branch, and
+    graduation-year rules so the seeded database stays 100% consistent with
+    the eligibility engine.
+    """
+    student_by_usn = {s["enrollment_no"]: s for s in STUDENTS}
+    job_by_key = {(j["company"], j["title"]): j for j in JOBS}
+
+    def is_eligible(usn: str, company: str, title: str) -> bool:
+        s = student_by_usn[usn]
+        r = job_by_key[(company, title)]["eligibility"]
+        if s["cgpa"] < r["min_cgpa"]:
+            return False
+        if s["backlogs"] > r["max_backlogs"]:
+            return False
+        if r["allowed_branches"] and s["department"] not in r["allowed_branches"]:
+            return False
+        if r["graduation_year"] and s["graduation_year"] != r["graduation_year"]:
+            return False
+        return True
+
+    applications = []
+    placements = []
+    seen = set()
+
+    def add_app(usn, company, title, status, days_ago, note=None, offer_note=None):
+        key = (usn, company, title)
+        if key in seen or not is_eligible(usn, company, title):
+            return
+        seen.add(key)
+        applications.append((usn, company, title, status, days_ago, note))
+        if status == "Selected":
+            placements.append(
+                (
+                    usn,
+                    company,
+                    title,
+                    max(1, days_ago - 4),
+                    offer_note or f"Accepted {title} offer from {company}.",
+                )
+            )
+
+    # --- Placed students across all 4 companies (35 total offers) ---
+
+    # 1. MacroHard — Applied AI Engineer (₹24.0 LPA): 5 hires (CGPA >= 8.5, 0 backlogs)
+    for i, usn in enumerate(["1BY22AI001", "1BY22AI002", "1BY22AI005", "1BY22AI006", "1BY22AI008"]):
+        add_app(
+            usn,
+            "MacroHard",
+            "Applied AI Engineer",
+            "Selected",
+            86 - i * 11,
+            "Outstanding LLM system design and PyTorch coding round.",
+            "Signed full-time Applied AI Engineer offer with MacroHard Bengaluru.",
+        )
+
+    # 2. MacroHard — SDE ML Systems (₹18.5 LPA): 5 hires (CGPA >= 8.0, 0 backlogs)
+    for i, usn in enumerate(["1BY22AI004", "1BY22AI010", "1BY22AI011", "1BY22AI014", "1BY22AI017"]):
+        add_app(
+            usn,
+            "MacroHard",
+            "Software Development Engineer (ML Systems)",
+            "Selected",
+            78 - i * 10,
+            "Strong distributed ML systems architecture and clean implementation.",
+            "Accepted SDE (ML Systems) offer at MacroHard.",
+        )
+
+    # 3. MacroHard — AI Research Intern (2027 batch, ₹8.4 LPA): 3 hires
+    for i, usn in enumerate(["1BY23AI001", "1BY23AI002", "1BY23AI003"]):
+        add_app(
+            usn,
+            "MacroHard",
+            "AI Research Intern",
+            "Selected",
+            52 - i * 12,
+            "Impressive multimodal research benchmark walkthrough.",
+            "Confirmed 6-month AI Research Internship with PPO track.",
+        )
+
+    # 4. Zintel — Edge AI & Compiler Engineer (₹20.0 LPA): 4 hires (CGPA >= 8.0)
+    for i, usn in enumerate(["1BY22AI003", "1BY22AI007", "1BY22AI009", "1BY22AI012"]):
+        add_app(
+            usn,
+            "Zintel",
+            "Edge AI & Compiler Engineer",
+            "Selected",
+            82 - i * 13,
+            "Deep grasp of INT8 quantization and C++ runtime optimisation.",
+            "Accepted Edge AI & Compiler Engineer offer at Zintel Bengaluru.",
+        )
+
+    # 5. Zintel — ML Validation & Inference Engineer (₹14.5 LPA): 4 hires (CGPA >= 7.5)
+    for i, usn in enumerate(["1BY22AI013", "1BY22AI016", "1BY22AI021", "1BY22AI024"]):
+        add_app(
+            usn,
+            "Zintel",
+            "ML Validation & Inference Engineer",
+            "Selected",
+            70 - i * 11,
+            "Methodical validation methodology and crisp numerical debugging.",
+            "Signed ML Validation Engineer offer with Zintel.",
+        )
+
+    # 6. Zintel — Silicon AI Intern (2027 batch, ₹7.2 LPA): 2 hires
+    for i, usn in enumerate(["1BY23AI004", "1BY23AI005"]):
+        add_app(
+            usn,
+            "Zintel",
+            "Silicon AI Intern",
+            "Selected",
+            44 - i * 14,
+            "Strong ONNX model porting and hardware profiling aptitude.",
+            "Confirmed Silicon AI Internship at Zintel Bengaluru Lab.",
+        )
+
+    # 7. Yadav Infotech — Associate ML Engineer (₹9.5 LPA): 5 hires (CGPA >= 7.0, <=1 backlog)
+    for i, usn in enumerate(["1BY22AI018", "1BY22AI020", "1BY22AI023", "1BY22AI026", "1BY22AI030"]):
+        add_app(
+            usn,
+            "Yadav Infotech",
+            "Associate ML Engineer",
+            "Selected",
+            66 - i * 10,
+            "Practical end-to-end FastAPI + Scikit-learn portfolio impressed the panel.",
+            "Accepted Associate ML Engineer offer at Yadav Infotech.",
+        )
+
+    # 8. Yadav Infotech — Junior Full-Stack & Data Developer (₹7.5 LPA): 3 hires
+    for i, usn in enumerate(["1BY22AI032", "1BY22AI034", "1BY22AI036"]):
+        add_app(
+            usn,
+            "Yadav Infotech",
+            "Junior Full-Stack & Data Developer",
+            "Selected",
+            56 - i * 12,
+            "Clean React/SQL live coding and strong communication.",
+            "Joined Yadav Infotech Enterprise Analytics team.",
+        )
+
+    # 9. New Udupi Group Of Hotels — Hospitality Data & Revenue Analyst (₹8.0 LPA): 4 hires
+    for i, usn in enumerate(["1BY22AI022", "1BY22AI027", "1BY22AI031", "1BY22AI035"]):
+        add_app(
+            usn,
+            "New Udupi Group Of Hotels",
+            "Hospitality Data & Revenue Analyst",
+            "Selected",
+            62 - i * 11,
+            "Excellent occupancy forecasting case study and Power BI storytelling.",
+            "Accepted Hospitality Data & Revenue Analyst role at New Udupi Group Of Hotels.",
+        )
+
+    # 10. New Udupi Group Of Hotels — Smart Operations Intern (2027 batch, ₹5.4 LPA): 2 hires
+    for i, usn in enumerate(["1BY23AI006", "1BY23AI008"]):
+        add_app(
+            usn,
+            "New Udupi Group Of Hotels",
+            "Smart Operations & Demand Forecasting Intern",
+            "Selected",
+            36 - i * 10,
+            "Insightful kitchen inventory waste-reduction model proposal.",
+            "Confirmed Smart Operations Internship with New Udupi Group Of Hotels.",
+        )
+
+    # --- Active pipeline & historical applications across all 56 students ---
+    active_pipeline = [
+        # Interviews (16)
+        ("1BY22AI001", "Zintel", "Edge AI & Compiler Engineer", "Interview", 14, "Final architecture panel scheduled."),
+        ("1BY22AI002", "Zintel", "Edge AI & Compiler Engineer", "Interview", 12, "Technical panel with NPU compiler lead."),
+        ("1BY22AI003", "MacroHard", "Applied AI Engineer", "Interview", 16, "Deep-dive LLM round scheduled."),
+        ("1BY22AI015", "MacroHard", "Software Development Engineer (ML Systems)", "Interview", 11, "System design round cleared; hiring manager round next."),
+        ("1BY22AI019", "MacroHard", "Software Development Engineer (ML Systems)", "Interview", 10, "Strong DSA assessment; scheduled for panel."),
+        ("1BY22AI015", "Zintel", "Edge AI & Compiler Engineer", "Interview", 15, "C++ kernel profiling interview scheduled."),
+        ("1BY22AI025", "Zintel", "ML Validation & Inference Engineer", "Interview", 9, "Shortlisted for technical panel."),
+        ("1BY22AI028", "Zintel", "ML Validation & Inference Engineer", "Interview", 13, "Hands-on debugging round scheduled."),
+        ("1BY22AI029", "Yadav Infotech", "Associate ML Engineer", "Interview", 8, "Final technical + HR round scheduled."),
+        ("1BY22AI033", "Yadav Infotech", "Associate ML Engineer", "Interview", 7, "Client project walkthrough scheduled."),
+        ("1BY22AI037", "Yadav Infotech", "Associate ML Engineer", "Interview", 11, "Strong SQL and ML fundamentals."),
+        ("1BY22AI038", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Interview", 9, "Business case interview with operations head."),
+        ("1BY22AI039", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Interview", 10, "Forecasting case review scheduled."),
+        ("1BY23AI004", "MacroHard", "AI Research Intern", "Interview", 8, "Paper discussion round with research lead."),
+        ("1BY23AI007", "Zintel", "Silicon AI Intern", "Interview", 6, "Lab assessment scheduled."),
+        ("1BY23AI009", "New Udupi Group Of Hotels", "Smart Operations & Demand Forecasting Intern", "Interview", 7, "Analytics interview scheduled."),
+        # Shortlisted (14)
+        ("1BY22AI007", "MacroHard", "Applied AI Engineer", "Shortlisted", 9, "Shortlisted after online AI coding test."),
+        ("1BY22AI009", "MacroHard", "Applied AI Engineer", "Shortlisted", 11, "Top 10% score on MacroHard ML challenge."),
+        ("1BY22AI012", "MacroHard", "Applied AI Engineer", "Shortlisted", 8, "Shortlisted for technical rounds."),
+        ("1BY22AI016", "MacroHard", "Software Development Engineer (ML Systems)", "Shortlisted", 10, "Cleared online assessment."),
+        ("1BY22AI019", "Zintel", "Edge AI & Compiler Engineer", "Shortlisted", 12, "Resume and capstone shortlisted."),
+        ("1BY22AI022", "Zintel", "ML Validation & Inference Engineer", "Shortlisted", 6, "Shortlisted for technical screen."),
+        ("1BY22AI026", "Zintel", "ML Validation & Inference Engineer", "Shortlisted", 9, "Passed aptitude + Python screen."),
+        ("1BY22AI028", "Yadav Infotech", "Associate ML Engineer", "Shortlisted", 5, "Shortlisted for coding evaluation."),
+        ("1BY22AI031", "Yadav Infotech", "Associate ML Engineer", "Shortlisted", 8, "Strong ML capstone project."),
+        ("1BY22AI040", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Shortlisted", 6, "Shortlisted for case round."),
+        ("1BY22AI041", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Shortlisted", 7, "Shortlisted after SQL screen."),
+        ("1BY23AI005", "MacroHard", "AI Research Intern", "Shortlisted", 5, "Shortlisted for researcher screen."),
+        ("1BY23AI006", "Zintel", "Silicon AI Intern", "Shortlisted", 6, "Cleared embedded Python screening."),
+        ("1BY23AI010", "New Udupi Group Of Hotels", "Smart Operations & Demand Forecasting Intern", "Shortlisted", 4, "Shortlisted for manager review."),
+        # Under Review (16)
+        ("1BY22AI004", "MacroHard", "Applied AI Engineer", "Under Review", 7, None),
+        ("1BY22AI010", "MacroHard", "Applied AI Engineer", "Under Review", 6, None),
+        ("1BY22AI013", "MacroHard", "Software Development Engineer (ML Systems)", "Under Review", 8, None),
+        ("1BY22AI018", "MacroHard", "Software Development Engineer (ML Systems)", "Under Review", 5, None),
+        ("1BY22AI020", "Zintel", "Edge AI & Compiler Engineer", "Under Review", 7, None),
+        ("1BY22AI023", "Zintel", "ML Validation & Inference Engineer", "Under Review", 4, None),
+        ("1BY22AI027", "Zintel", "ML Validation & Inference Engineer", "Under Review", 6, None),
+        ("1BY22AI029", "Zintel", "ML Validation & Inference Engineer", "Under Review", 5, None),
+        ("1BY22AI035", "Yadav Infotech", "Associate ML Engineer", "Under Review", 4, None),
+        ("1BY22AI038", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Under Review", 6, None),
+        ("1BY22AI039", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Under Review", 5, None),
+        ("1BY22AI042", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Under Review", 8, None),
+        ("1BY22AI025", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Under Review", 5, None),
+        ("1BY23AI008", "Zintel", "Silicon AI Intern", "Under Review", 4, None),
+        ("1BY23AI011", "New Udupi Group Of Hotels", "Smart Operations & Demand Forecasting Intern", "Under Review", 5, None),
+        ("1BY23AI012", "New Udupi Group Of Hotels", "Smart Operations & Demand Forecasting Intern", "Under Review", 3, None),
+        # Applied (22)
+        ("1BY22AI011", "MacroHard", "Applied AI Engineer", "Applied", 3, None),
+        ("1BY22AI014", "Zintel", "Edge AI & Compiler Engineer", "Applied", 4, None),
+        ("1BY22AI017", "Zintel", "Edge AI & Compiler Engineer", "Applied", 2, None),
+        ("1BY22AI018", "Zintel", "Edge AI & Compiler Engineer", "Applied", 3, None),
+        ("1BY22AI021", "Yadav Infotech", "Associate ML Engineer", "Applied", 4, None),
+        ("1BY22AI024", "Yadav Infotech", "Associate ML Engineer", "Applied", 2, None),
+        ("1BY22AI025", "Yadav Infotech", "Associate ML Engineer", "Applied", 3, None),
+        ("1BY22AI027", "Yadav Infotech", "Associate ML Engineer", "Applied", 1, None),
+        ("1BY22AI033", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 3, None),
+        ("1BY22AI037", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 2, None),
+        ("1BY22AI040", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 4, None),
+        ("1BY22AI041", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 2, None),
+        ("1BY22AI028", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Applied", 3, None),
+        ("1BY22AI029", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Applied", 2, None),
+        ("1BY22AI032", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Applied", 4, None),
+        ("1BY22AI034", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Applied", 1, None),
+        ("1BY22AI036", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Applied", 3, None),
+        ("1BY22AI037", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Applied", 2, None),
+        ("1BY23AI007", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 2, None),
+        ("1BY23AI009", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 3, None),
+        ("1BY23AI010", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 1, None),
+        ("1BY23AI011", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Applied", 2, None),
+        # Rejected (12)
+        ("1BY22AI006", "Zintel", "Edge AI & Compiler Engineer", "Rejected", 48, "Strong ML skills; limited low-level C++ exposure."),
+        ("1BY22AI008", "Zintel", "Edge AI & Compiler Engineer", "Rejected", 45, "Did not clear compiler optimisation round."),
+        ("1BY22AI012", "MacroHard", "Cloud Copilot Summer Intern", "Rejected", 62, "Position filled before final panel."),
+        ("1BY22AI014", "MacroHard", "Cloud Copilot Summer Intern", "Rejected", 60, "Strong profile; cohort capacity reached."),
+        ("1BY22AI021", "MacroHard", "Software Development Engineer (ML Systems)", "Rejected", 40, "Needs deeper systems design preparation."),
+        ("1BY22AI024", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Rejected", 38, "Focused more on research than web stack."),
+        ("1BY22AI030", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Rejected", 34, "Analytics case presentation lacked SQL depth."),
+        ("1BY22AI033", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Rejected", 31, "Strong effort; selected higher-ranked cohort."),
+        ("1BY22AI036", "Yadav Infotech", "Associate ML Engineer", "Rejected", 29, "Recommended for Junior Full-Stack role instead."),
+        ("1BY22AI042", "New Udupi Group Of Hotels", "Hospitality Data & Revenue Analyst", "Rejected", 26, "Needs stronger statistics foundation."),
+        ("1BY23AI003", "Zintel", "Silicon AI Intern", "Rejected", 28, "Strong AI background; preferred hardware track."),
+        ("1BY23AI012", "Yadav Infotech", "Junior Full-Stack & Data Developer", "Rejected", 22, "Encourage re-applying after building full-stack projects."),
+    ]
+
+    for item in active_pipeline:
+        add_app(*item)
+
+    return applications, placements
 
 
-def _split_name(full_name: str):
-    parts = full_name.lower().split()
-    return ".".join(parts)
+APPLICATIONS, PLACEMENTS = _build_applications_and_placements()
 
 
 def seed_data(reset: bool = False) -> str:
-    """Seed the database. Returns a human-readable summary."""
+    """Seed the database with BMSIT AIML data. Returns a human-readable summary."""
     if reset:
         db.drop_all()
         db.create_all()
@@ -703,14 +824,14 @@ def seed_data(reset: bool = False) -> str:
         admin = User(
             email="admin@campushire.edu",
             role="admin",
-            full_name="Dr. Meera Krishnan",
-            phone="+91 98450 11223",
+            full_name="Dr. Priya Raman",
+            phone="+91 80 2856 1576",
         )
         admin.set_password(ADMIN_PASSWORD)
         db.session.add(admin)
         db.session.flush()
 
-    # -- students ---------------------------------------------------------
+    # -- students (56 BMSIT AIML students) --------------------------------
     students = {}
     from flask import current_app
 
@@ -718,7 +839,7 @@ def seed_data(reset: bool = False) -> str:
     upload_dir.mkdir(parents=True, exist_ok=True)
 
     for index, spec in enumerate(STUDENTS):
-        email = f"{_split_name(spec['name'])}@student.campushire.edu"
+        email = f"{_split_name(spec['name'])}@bmsit.in"
         user = User.query.filter_by(email=email).first()
         if user is None:
             user = User(
@@ -742,7 +863,7 @@ def seed_data(reset: bool = False) -> str:
                 graduation_year=spec["graduation_year"],
                 skills=spec["skills"],
                 bio=spec["bio"],
-                linkedin_url=f"https://linkedin.com/in/{_split_name(spec['name'])}",
+                linkedin_url=f"https://linkedin.com/in/{_split_name(spec['name'])}-bmsit",
             )
             db.session.add(student)
             db.session.flush()
@@ -751,15 +872,22 @@ def seed_data(reset: bool = False) -> str:
         if not student.resume_path:
             pdf_path = upload_dir / f"seed-{spec['enrollment_no'].lower()}.pdf"
             if not pdf_path.exists():
-                pdf_path.write_bytes(_resume_pdf(spec["name"], spec["department"]))
-            student.resume_filename = f"{spec['name'].replace(' ', '_')}_Resume.pdf"
+                pdf_path.write_bytes(
+                    _resume_pdf(
+                        spec["name"],
+                        spec["enrollment_no"],
+                        spec["department"],
+                        spec["graduation_year"],
+                    )
+                )
+            student.resume_filename = f"{spec['name'].replace(' ', '_')}_BMSIT_Resume.pdf"
             student.resume_path = str(pdf_path)
-            student.resume_uploaded_at = utcnow() - timedelta(days=30 - index)
+            student.resume_uploaded_at = utcnow() - timedelta(days=max(1, 60 - index))
         students[spec["enrollment_no"]] = student
 
-    # -- companies --------------------------------------------------------
+    # -- companies (MacroHard, Zintel, Yadav Infotech, New Udupi Group Of Hotels) --
     companies = {}
-    for index, spec in enumerate(COMPANIES):
+    for spec in COMPANIES:
         email = spec["contact_email"]
         user = User.query.filter_by(email=email).first()
         company = user.company if user else None
@@ -816,7 +944,7 @@ def seed_data(reset: bool = False) -> str:
             deadline=now + timedelta(days=spec["deadline_days"]),
             status=spec["status"],
             created_by=admin.id,
-            created_at=now - timedelta(days=40),
+            created_at=now - timedelta(days=45),
         )
         rules = spec["eligibility"]
         job.eligibility = EligibilityCriteria(
@@ -833,13 +961,11 @@ def seed_data(reset: bool = False) -> str:
         created["jobs"] += 1
 
     # -- applications -----------------------------------------------------
-    applications = {}
     for enrollment, company_name, title, status, days_ago, note in APPLICATIONS:
         student = students[enrollment]
         job = jobs[(company_name, title)]
         existing = Application.query.filter_by(job_id=job.id, student_id=student.id).first()
         if existing:
-            applications[(enrollment, company_name, title)] = existing
             continue
         applied_at = now - timedelta(days=days_ago)
         application = Application(
@@ -848,13 +974,14 @@ def seed_data(reset: bool = False) -> str:
             status=status,
             applied_at=applied_at,
             status_updated_at=applied_at + timedelta(days=min(5, days_ago // 3)),
-            cover_note=f"I am excited about the {title} role at {company_name} and believe my "
-            f"background in {student.department} aligns well with the team's goals.",
+            cover_note=(
+                f"I am a BMSIT {student.department} student ({student.enrollment_no}) excited "
+                f"about the {title} role at {company_name}."
+            ),
             recruiter_note=note,
         )
         db.session.add(application)
         db.session.flush()
-        applications[(enrollment, company_name, title)] = application
         created["applications"] += 1
 
     # -- placements -------------------------------------------------------
@@ -884,7 +1011,7 @@ def seed_data(reset: bool = False) -> str:
     db.session.commit()
 
     return (
-        "CampusHire demo data ready.\n"
+        f"CampusHire BMSIT AIML data ready ({COLLEGE_NAME}).\n"
         f"  Students: {Student.query.count()} (new: {created['students']})\n"
         f"  Companies: {Company.query.count()} (new: {created['companies']})\n"
         f"  Jobs: {JobOpportunity.query.count()} (new: {created['jobs']})\n"
@@ -892,6 +1019,9 @@ def seed_data(reset: bool = False) -> str:
         f"  Placements: {PlacementResult.query.count()} (new: {created['placements']})\n"
         "\nDemo accounts:\n"
         f"  Admin    admin@campushire.edu / {ADMIN_PASSWORD}\n"
-        f"  Student  aarav.mehta@student.campushire.edu / {STUDENT_PASSWORD}\n"
-        f"  Company  talent@technova.com / {COMPANY_PASSWORD}\n"
+        f"  Student  aarav.kulkarni@bmsit.in / {STUDENT_PASSWORD}\n"
+        f"  Company  talent@macrohard.com / {COMPANY_PASSWORD}\n"
+        f"  Company  campus@zintel.com / {COMPANY_PASSWORD}\n"
+        f"  Company  hr@yadavinfotech.in / {COMPANY_PASSWORD}\n"
+        f"  Company  careers@newudupihotels.in / {COMPANY_PASSWORD}\n"
     )

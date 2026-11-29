@@ -24,6 +24,7 @@ WORK_MODES = ("On-campus", "Hybrid", "Remote")
 RECRUITMENT_STATUSES = ("Actively Hiring", "Paused", "Completed")
 
 DEPARTMENTS = (
+    "Artificial Intelligence & Machine Learning",
     "Computer Science",
     "Information Technology",
     "Electronics & Communication",

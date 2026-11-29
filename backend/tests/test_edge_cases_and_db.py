@@ -94,12 +94,14 @@ def test_resume_upload_exceeding_max_size_returns_413(client, student_headers):
 
 
 def test_seed_data_consistency(app):
+    from app.seed import APPLICATIONS, COMPANIES, JOBS, PLACEMENTS, STUDENTS
+
     with app.app_context():
         summary = seed_data()
         assert isinstance(summary, str)
-        assert Student.query.count() == 14
-        assert Company.query.count() == 8
-        assert JobOpportunity.query.count() == 13
-        assert Application.query.count() == 30
-        assert PlacementResult.query.count() == 8
+        assert Student.query.count() == len(STUDENTS) == 56
+        assert Company.query.count() == len(COMPANIES) == 4
+        assert JobOpportunity.query.count() == len(JOBS) == 11
+        assert Application.query.count() == len(APPLICATIONS)
+        assert PlacementResult.query.count() == len(PLACEMENTS)
         assert User.query.filter_by(role="admin").count() == 1

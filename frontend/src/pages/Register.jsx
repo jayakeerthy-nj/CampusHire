@@ -12,9 +12,11 @@ import {
 import { useAuth } from "../context/AuthContext";
 import api, { getErrorMessage } from "../lib/api";
 import Button from "../components/ui/Button";
+import { BrandBadge } from "../components/ui/BrandLogo";
 import { Input, Select, Textarea } from "../components/ui/Input";
 
 const FALLBACK_DEPARTMENTS = [
+  "Artificial Intelligence & Machine Learning",
   "Computer Science",
   "Information Technology",
   "Electronics & Communication",
@@ -135,9 +137,7 @@ export default function Register() {
       <div className="border-b border-white/5 bg-[#07080d]">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <GraduationCap size={18} strokeWidth={2.2} className="text-[#07080d]" />
-            </span>
+            <BrandBadge size="md" />
             <div>
               <p className="font-display text-[15px] font-semibold tracking-tight text-white">CampusHire</p>
               <p className="text-[11px] text-slate-500">
@@ -339,7 +339,7 @@ export default function Register() {
                 <Input
                   id="company_name"
                   label="Company name"
-                  placeholder="Technova Systems"
+                  placeholder="MacroHard"
                   icon={Building2}
                   value={company.company_name}
                   onChange={updateCompany("company_name")}

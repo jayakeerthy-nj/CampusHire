@@ -21,3 +21,4 @@ export { default as Tabs } from "./Tabs";
 export { default as SearchInput } from "./SearchInput";
 export { default as ConfirmDialog } from "./ConfirmDialog";
 export { default as MonoText } from "./MonoText";
+export { default as BrandBadge, CampusHireMark } from "./BrandLogo";

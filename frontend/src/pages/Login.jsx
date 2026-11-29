@@ -14,6 +14,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { getErrorMessage } from "../lib/api";
 import Button from "../components/ui/Button";
+import { BrandBadge } from "../components/ui/BrandLogo";
 import { Input } from "../components/ui/Input";
 
 const DEMO_ACCOUNTS = [
@@ -25,15 +26,15 @@ const DEMO_ACCOUNTS = [
     tone: "border border-brand-500/25 bg-brand-500/10 text-brand-300",
   },
   {
-    role: "Student",
-    email: "aarav.mehta@student.campushire.edu",
+    role: "Student (BMSIT AIML)",
+    email: "aarav.kulkarni@bmsit.in",
     password: "Student@123",
     icon: GraduationCap,
     tone: "border border-emerald-500/25 bg-emerald-500/10 text-emerald-300",
   },
   {
-    role: "Recruiter",
-    email: "talent@technova.com",
+    role: "Recruiter (MacroHard)",
+    email: "talent@macrohard.com",
     password: "Company@123",
     icon: BriefcaseBusiness,
     tone: "border border-white/10 bg-white/5 text-slate-300",
@@ -41,7 +42,7 @@ const DEMO_ACCOUNTS = [
 ];
 
 export default function Login() {
-  const { login, loginWithDemo } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [form, setForm] = useState({ email: "", password: "" });
@@ -68,13 +69,20 @@ export default function Login() {
     }
   };
 
-  const handleDemoLogin = (account) => {
+  const handleDemoLogin = async (account) => {
     setForm({ email: account.email, password: account.password });
     setError("");
-    setHint(`Signed in as ${account.role} (Demo Access)`);
-    loginWithDemo(account.email);
-    const from = location.state?.from?.pathname || "/dashboard";
-    navigate(from, { replace: true });
+    setHint(`Signing in as ${account.role}…`);
+    setLoading(true);
+    try {
+      await login(account.email, account.password);
+      const from = location.state?.from?.pathname || "/dashboard";
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(getErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -83,9 +91,7 @@ export default function Login() {
       <div className="relative hidden w-[48%] flex-col border-r border-white/5 bg-[#07080d] lg:flex">
         <div className="flex flex-1 flex-col px-12 py-10 xl:px-16">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <GraduationCap size={18} strokeWidth={2.2} className="text-[#07080d]" />
-            </span>
+            <BrandBadge size="md" />
             <div>
               <p className="font-display text-[15px] font-semibold tracking-tight text-white">CampusHire</p>
               <p className="text-[11px] text-slate-500">Placement workspace</p>
@@ -126,7 +132,7 @@ export default function Login() {
           </div>
 
           <div className="border-t border-white/5 pt-4 text-[11px] text-[#7a8296]">
-            College Placement Management System · Training &amp; Placements Cell
+            BMSIT College · AIML Department · Training &amp; Placements Cell
           </div>
         </div>
       </div>
@@ -135,9 +141,7 @@ export default function Login() {
       <div className="flex flex-1 items-center justify-center px-5 py-10 sm:px-8">
         <div className="w-full max-w-[400px]">
           <Link to="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <GraduationCap size={18} strokeWidth={2.2} className="text-[#07080d]" />
-            </span>
+            <BrandBadge size="md" />
             <span className="font-display text-[15px] font-semibold text-white">CampusHire</span>
           </Link>
 

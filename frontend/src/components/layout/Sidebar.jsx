@@ -6,7 +6,6 @@ import {
   ChevronRight,
   ClipboardList,
   FileText,
-  GraduationCap,
   LayoutDashboard,
   ShieldCheck,
   Trophy,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import Avatar from "../ui/Avatar";
+import { BrandBadge } from "../ui/BrandLogo";
 
 const NAV = {
   admin: [
@@ -70,15 +70,13 @@ export default function Sidebar({ open, onClose }) {
       >
         <div className="flex h-16 items-center justify-between px-5">
           <NavLink to="/dashboard" className="flex items-center gap-2.5" onClick={onClose}>
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <GraduationCap size={18} strokeWidth={2.2} className="text-[#07080d]" />
-            </span>
+            <BrandBadge size="md" />
             <span>
               <span className="block font-display text-[15px] font-semibold leading-tight tracking-tight text-white">
                 CampusHire
               </span>
               <span className="block text-[11px] text-slate-500">
-                Placement workspace
+                BMSIT · AIML cell
               </span>
             </span>
           </NavLink>

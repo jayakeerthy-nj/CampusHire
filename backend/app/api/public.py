@@ -14,7 +14,7 @@ from ..utils.time import utcnow
 
 bp = Blueprint("public", __name__, url_prefix="/api/public")
 
-ROLE_LIMIT = 6
+ROLE_LIMIT = 12
 
 
 def _lpa(value) -> str:
@@ -78,6 +78,12 @@ def overview():
                     "work_mode": job.work_mode,
                     "package_lpa": _lpa(job.package_lpa),
                     "openings": job.openings,
+                    "description": job.description,
+                    "min_cgpa": float(job.eligibility.min_cgpa) if job.eligibility else 0,
+                    "max_backlogs": int(job.eligibility.max_backlogs) if job.eligibility else 0,
+                    "allowed_branches": (job.eligibility.allowed_branches or [])
+                    if job.eligibility
+                    else [],
                     "deadline": job.deadline.date().isoformat(),
                     "posted_at": job.created_at.date().isoformat(),
                 }

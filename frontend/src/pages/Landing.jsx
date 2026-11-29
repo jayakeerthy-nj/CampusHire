@@ -6,11 +6,11 @@ import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  GraduationCap,
   Mail,
   Search,
 } from "lucide-react";
 import HeroScene, { SceneBoundary } from "../components/landing/HeroScene";
+import { BrandBadge } from "../components/ui/BrandLogo";
 import { MonoText } from "../components/ui/MonoText";
 import api from "../lib/api";
 import { formatDate } from "../lib/format";
@@ -120,7 +120,7 @@ export default function Landing() {
       <div className="border-b border-white/5 bg-[#0a0a0e] px-4 py-2 text-center text-[12px] sm:text-[13px] text-[#a3a9b8]">
         <div className="mx-auto flex max-w-[1360px] items-center justify-center gap-2">
           <span>
-            Campus placement drive 2026–27 · {stats.students_placed} students placed across{" "}
+            BMSIT College · AIML Placement Drive 2026–27 · {stats.students_placed} students placed across{" "}
             {stats.live_roles} open campus roles
           </span>
           <span className="hidden sm:inline-flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[11px] text-white">
@@ -133,9 +133,7 @@ export default function Landing() {
       <header className="sticky top-0 z-40 border-b border-white/5 bg-[#050507]/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500">
-              <GraduationCap size={18} strokeWidth={2.2} className="text-[#050507]" aria-hidden="true" />
-            </span>
+            <BrandBadge size="md" />
             <span className="font-display text-[16px] font-bold tracking-tight text-white">
               CampusHire
             </span>
@@ -461,39 +459,35 @@ export default function Landing() {
               </ol>
             </div>
 
-            {/* Framed Contact Card (Image 3 right side) */}
+            {/* Framed Contact Card */}
             <div id="tpo" className="lg:col-span-5">
               <div className="rounded-2xl border border-white/10 bg-[#121214] p-6 sm:p-7 shadow-2xl">
-                {/* Photo matching Image 3 */}
-                <div className="overflow-hidden rounded-xl bg-slate-800">
-                  <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=85"
-                    alt="Dr. Priya Raman"
-                    className="h-64 w-full object-cover object-top"
-                  />
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand-500/30 bg-brand-500/10 font-display text-[15px] font-semibold tracking-tight text-brand-400">
+                    PR
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[20px] font-semibold leading-tight text-white">
+                      Dr. Priya Raman
+                    </h3>
+                    <p className="mt-0.5 text-[12.5px] font-medium text-[#a3a9b8]">
+                      Head of Training &amp; Placements, your point of contact
+                    </p>
+                  </div>
                 </div>
 
+                <p className="mt-5 text-[14px] leading-relaxed text-[#d4d4d8]">
+                  &ldquo;I review every placement record myself and guarantee deterministic criteria are met. Zero backroom negotiations, 100% transparent outcomes.&rdquo;
+                </p>
+
                 <div className="mt-6">
-                  <h3 className="font-display text-[20px] font-semibold text-white">
-                    Dr. Priya Raman
-                  </h3>
-                  <p className="mt-0.5 text-[12.5px] font-medium text-[#a3a9b8]">
-                    Head of Training &amp; Placements, your point of contact
-                  </p>
-
-                  <p className="mt-4 text-[13.5px] leading-relaxed text-[#d4d4d8]">
-                    &ldquo;I review every placement record myself and guarantee deterministic criteria are met. Zero backroom negotiations, 100% transparent outcomes.&rdquo;
-                  </p>
-
-                  <div className="mt-6">
-                    <a
-                      href="mailto:tpo@campushire.edu"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-[#18181c] py-3 text-[13px] font-medium text-white transition hover:bg-white/10"
-                    >
-                      <Mail size={14} className="text-[#a3a9b8]" />
-                      <span>tpo@campushire.edu</span>
-                    </a>
-                  </div>
+                  <a
+                    href="mailto:tpo@campushire.edu"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-[#18181c] py-3 text-[13px] font-medium text-white transition hover:bg-white/10"
+                  >
+                    <Mail size={14} className="text-[#a3a9b8]" />
+                    <span>tpo@campushire.edu</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -505,10 +499,8 @@ export default function Landing() {
       <footer className="border-t border-white/5 py-10">
         <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-4 text-[12.5px] text-slate-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-brand-500">
-              <GraduationCap size={14} strokeWidth={2.2} className="text-[#050507]" aria-hidden="true" />
-            </span>
-            <span className="font-medium text-slate-300">CampusHire · Placement Workspace</span>
+            <BrandBadge size="sm" />
+            <span className="font-medium text-slate-300">CampusHire · BMSIT AIML Placement Workspace</span>
           </div>
           <div className="flex items-center gap-6">
             <a href="#roles" className="transition-colors hover:text-white">

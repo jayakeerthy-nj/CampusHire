@@ -1,12 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#1d4ed8"/>
+    <linearGradient id="ch-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fbbf4d" />
+      <stop offset="0.52" stop-color="#f0a030" />
+      <stop offset="1" stop-color="#d97706" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M12 26l20-10 20 10-20 10-20-10z" fill="#fff"/>
-  <path d="M20 31v9c0 4 5.4 7 12 7s12-3 12-7v-9l-12 6-12-6z" fill="#bfdbfe"/>
-  <path d="M52 26v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="16" fill="url(#ch-bg)" />
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2" />
+  <g transform="translate(4, 4) scale(1.75)">
+    <!-- Graduation hat crowning the campus -->
+    <path d="M16 3.4L28.2 8.7L16 14L3.8 8.7L16 3.4Z" fill="#07080d" />
+    <path d="M10.4 12.1L16 14.55L21.6 12.1V14.6C20 15.6 18.1 16.1 16 16.1C13.9 16.1 12 15.6 10.4 14.6V12.1Z" fill="#07080d" />
+    <path d="M26 9.6V14.6" stroke="#07080d" stroke-width="1.65" stroke-linecap="round" />
+    <circle cx="26" cy="15.7" r="1.25" fill="#07080d" />
+
+    <!-- Left college wing -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M4.2 20.2H9.9V27.4H4.2V20.2ZM6.1 21.8H8V23.4H6.1V21.8ZM6.1 24.6H8V26.2H6.1V24.6Z" fill="#07080d" />
+
+    <!-- Central college hall -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M10.9 18.8L16 16.9L21.1 18.8V27.4H10.9V18.8ZM12.7 19.9H14.5V21.6H12.7V19.9ZM17.5 19.9H19.3V21.6H17.5V19.9ZM14.35 27.4V24.3C14.35 23.39 15.09 22.65 16 22.65C16.91 22.65 17.65 23.39 17.65 24.3V27.4H14.35Z" fill="#07080d" />
+
+    <!-- Right college wing -->
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M22.1 20.2H27.8V27.4H22.1V20.2ZM24 21.8H25.9V23.4H24V21.8ZM24 24.6H25.9V26.2H24V24.6Z" fill="#07080d" />
+
+    <!-- Campus plinth -->
+    <rect x="3" y="27.3" width="26" height="1.6" rx="0.8" fill="#07080d" />
+  </g>
 </svg>

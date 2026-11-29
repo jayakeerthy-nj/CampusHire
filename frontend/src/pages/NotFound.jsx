@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Compass, GraduationCap, Home } from "lucide-react";
+import { ArrowLeft, Compass, Home } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import Button from "../components/ui/Button";
+import { CampusHireMark } from "../components/ui/BrandLogo";
 
 export default function NotFound() {
   const { user } = useAuth();
@@ -27,7 +28,7 @@ export default function NotFound() {
           </Link>
         </div>
         <p className="mt-8 inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400">
-          <GraduationCap size={13} /> CampusHire placement cloud
+          <CampusHireMark size={15} className="text-brand-400" /> CampusHire placement cloud
         </p>
       </div>
     </div>
