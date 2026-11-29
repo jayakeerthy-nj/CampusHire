@@ -260,7 +260,7 @@ export default function JobFormModal({ open, onClose, job, companies = [], meta,
             <div>
               <h3 className="text-[13px] font-bold text-slate-900">Eligibility criteria</h3>
               <p className="text-[11.5px] text-slate-400">
-                Students are evaluated automatically and see exact reasons when they don't qualify.
+                Students are evaluated automatically and see exact reasons when they don&apos;t qualify.
               </p>
             </div>
           </div>

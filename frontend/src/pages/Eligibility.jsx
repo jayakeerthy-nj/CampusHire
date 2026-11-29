@@ -21,7 +21,6 @@ import {
   Badge,
   Button,
   Card,
-  CardHeader,
   EligibilityBadge,
   EmptyState,
   ErrorState,
@@ -208,7 +207,7 @@ function StudentEligibility() {
                   ) : (
                     <div className="rounded-lg bg-rose-500/10 px-3 py-2.5">
                       <p className="flex items-center gap-1.5 text-[11.5px] font-semibold text-rose-300">
-                        <XCircle size={13} /> Why you're not eligible
+                        <XCircle size={13} /> Why you&apos;re not eligible
                       </p>
                       <ul className="mt-1 space-y-0.5">
                         {result.reasons?.map((reason) => (
@@ -270,7 +269,6 @@ function ReviewerEligibility() {
 
   const {
     data: results,
-    meta,
     loading,
     error,
     refetch,

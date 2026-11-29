@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="mt-6 font-display text-6xl font-extrabold tracking-tight text-slate-900">404</p>
         <h1 className="mt-2 font-display text-xl font-bold text-slate-900">Page not found</h1>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-500">
-          The page you're looking for doesn't exist or may have moved. Let's get you back to your
+          The page you&apos;re looking for doesn&apos;t exist or may have moved. Let&apos;s get you back to your
           placement workspace.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">

@@ -16,12 +16,12 @@ bp = Blueprint("eligibility", __name__, url_prefix="/api/eligibility")
 @role_required("student")
 def my_eligibility():
     user = current_user()
-    job_id = request.args.get("job_id")
-    if not job_id:
-        raise ApiError("job_id query parameter is required.", 422, "validation_error")
+    job_id = integer(request.args, "job_id", required=True, minimum=1)
     job = db.session.get(JobOpportunity, job_id)
     if job is None:
         raise ApiError("Job not found.", 404, "not_found")
+    if job.status == "Draft":
+        raise ApiError("This job is not available.", 403, "forbidden")
     result = evaluate(user.student, job)
     return success({**result, "job": job.to_dict(include_company=True, include_stats=False)})
 
@@ -65,6 +65,8 @@ def job_eligibility(job_id):
         raise ApiError("Job not found.", 404, "not_found")
     user = current_user()
     if user.role == "student":
+        if job.status == "Draft":
+            raise ApiError("This job is not available.", 403, "forbidden")
         return success(evaluate(user.student, job))
     if user.role == "company" and job.company_id != user.company.id:
         raise ApiError("You cannot view eligibility for this job.", 403, "forbidden")

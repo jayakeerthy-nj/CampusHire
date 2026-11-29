@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Download, FileText, GraduationCap, Mail, MessageSquareQuote } from "lucide-react";
+import { Download, GraduationCap, Mail, MessageSquareQuote } from "lucide-react";
 import api, { getErrorMessage } from "../../lib/api";
 import { downloadFile } from "../../lib/download";
 import { useToast } from "../../context/ToastContext";
@@ -200,7 +200,7 @@ export default function ApplicationDetailModal({
             />
             <p className="mt-2 text-[10.5px] text-slate-500">
               Marking a candidate as <strong>Selected</strong> automatically publishes a placement
-              result using the role's package, which can be edited from Placement Results.
+              result using the role&apos;s package, which can be edited from Placement Results.
             </p>
           </div>
         ) : (

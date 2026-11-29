@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   BriefcaseBusiness,
-  Building2,
   CalendarClock,
   IndianRupee,
   MapPin,

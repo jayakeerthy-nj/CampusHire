@@ -180,6 +180,8 @@ def list_jobs():
 def get_job(job_id):
     job = _job_or_404(job_id)
     user = current_user()
+    if user.role == "student" and job.status == "Draft":
+        raise ApiError("This job is not available.", 403, "forbidden")
     data = job.to_dict(include_stats=user.role in ("admin", "company"))
     if user.role == "student":
         data["eligibility_result"] = evaluate(user.student, job)

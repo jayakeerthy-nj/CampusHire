@@ -8,17 +8,13 @@ import {
   CheckCircle2,
   ClipboardList,
   FileText,
-  MapPin,
-  Sparkles,
   Trophy,
   Video,
 } from "lucide-react";
 import api from "../lib/api";
 import useApi from "../lib/useApi";
-import { useAuth } from "../context/AuthContext";
 import { formatDate, formatPackage, relativeDeadline } from "../lib/format";
 import {
-  Avatar,
   Badge,
   Button,
   Card,
@@ -31,14 +27,12 @@ import {
   Skeleton,
   StatCard,
   StatusBadge,
-  TableSkeleton,
   TableWrap,
   Td,
   Th,
 } from "../components/ui";
 
 export default function StudentDashboard() {
-  const { user } = useAuth();
   const { data, loading, error, refetch } = useApi(() =>
     Promise.all([
       api.get("/analytics/student"),
@@ -370,7 +364,7 @@ export default function StudentDashboard() {
             </div>
             <p className="mt-1 text-[11.5px] leading-relaxed text-slate-500">
               Applications close automatically at 11:59 PM on the listed deadline. Check each
-              role's eligibility reasons before applying.
+              role&apos;s eligibility reasons before applying.
             </p>
           </div>
         </Card>

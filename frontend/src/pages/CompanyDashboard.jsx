@@ -39,7 +39,6 @@ import {
   Skeleton,
   StatCard,
   StatusBadge,
-  TableSkeleton,
   TableWrap,
   Td,
   Th,

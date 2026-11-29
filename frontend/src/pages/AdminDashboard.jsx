@@ -21,7 +21,6 @@ import {
   TrendingUp,
   Trophy,
   UserPlus,
-  Users,
 } from "lucide-react";
 import api from "../lib/api";
 import useApi from "../lib/useApi";

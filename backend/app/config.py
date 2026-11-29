@@ -49,6 +49,7 @@ class Config:
 
 class TestConfig(Config):
     TESTING = True
+    JWT_SECRET_KEY = "test-only-jwt-secret-key-minimum-32-bytes!"
     SQLALCHEMY_DATABASE_URI = "sqlite://"
     SQLALCHEMY_ENGINE_OPTIONS = {}
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)

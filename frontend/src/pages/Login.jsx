@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
   BriefcaseBusiness,
-  Check,
   Eye,
   EyeOff,
   GraduationCap,
@@ -69,7 +68,7 @@ export default function Login() {
     }
   };
 
-  const useDemo = (account) => {
+  const handleDemoLogin = (account) => {
     setForm({ email: account.email, password: account.password });
     setError("");
     setHint(`Signed in as ${account.role} (Demo Access)`);
@@ -175,7 +174,7 @@ export default function Login() {
                 <button
                   key={account.role}
                   type="button"
-                  onClick={() => useDemo(account)}
+                  onClick={() => handleDemoLogin(account)}
                   disabled={loading}
                   className="group flex items-center gap-3 rounded-lg border border-white/5 bg-[#0e1017] px-3 py-2 text-left transition hover:border-brand-500/40 hover:bg-[#151822] active:scale-[0.98] disabled:opacity-60"
                 >

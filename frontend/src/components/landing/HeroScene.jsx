@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState, useEffect, Component } from "react";
+import { useMemo, useState, useEffect, Component } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 

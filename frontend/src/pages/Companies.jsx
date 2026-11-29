@@ -8,7 +8,6 @@ import {
   MapPin,
   Pencil,
   Plus,
-  Search,
   Trash2,
   Trophy,
   Users,

@@ -115,20 +115,22 @@ def create_placement():
     if company is None:
         raise ApiError("Company not found.", 404, "not_found")
 
+    package_lpa = number(
+        data,
+        "package_lpa",
+        required=False,
+        minimum=0,
+        maximum=200,
+    )
     placement = PlacementResult(
         student_id=student.id,
         company_id=company.id,
         job_id=job.id if job else None,
         role_title=string(data, "role_title", required=not bool(job), max_length=160)
         or (job.title if job else None),
-        package_lpa=number(
-            data,
-            "package_lpa",
-            required=False,
-            minimum=0,
-            maximum=200,
-        )
-        or (float(job.package_lpa) if job else 0),
+        package_lpa=package_lpa
+        if package_lpa is not None
+        else (float(job.package_lpa) if job else 0),
         location=string(data, "location", max_length=120)
         or (job.location if job else None),
         offer_date=parse_date(data, "offer_date") or date.today(),

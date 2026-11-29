@@ -1,20 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  CalendarDays,
-  Check,
   ChevronDown,
   ChevronUp,
   GraduationCap,
   Mail,
-  MapPin,
   Search,
-  Sparkles,
 } from "lucide-react";
 import HeroScene, { SceneBoundary } from "../components/landing/HeroScene";
 import { MonoText } from "../components/ui/MonoText";
@@ -62,7 +56,6 @@ const TIMELINE_STEPS = [
 ];
 
 export default function Landing() {
-  const navigate = useNavigate();
   const [overview, setOverview] = useState(MOCK_OVERVIEW);
   const [filter, setFilter] = useState("All");
   const [locationFilter, setLocationFilter] = useState("All");
@@ -434,7 +427,7 @@ export default function Landing() {
                   aria-hidden="true"
                   className="absolute bottom-6 left-[7px] top-3 w-px bg-white/10"
                 />
-                {TIMELINE_STEPS.map((step, idx) => (
+                {TIMELINE_STEPS.map((step) => (
                   <li key={step.step} className="relative flex gap-5">
                     <span className="relative z-10 mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-white ring-4 ring-[#050507]" />
                     <div className="flex-1">
@@ -489,7 +482,7 @@ export default function Landing() {
                   </p>
 
                   <p className="mt-4 text-[13.5px] leading-relaxed text-[#d4d4d8]">
-                    "I review every placement record myself and guarantee deterministic criteria are met. Zero backroom negotiations, 100% transparent outcomes."
+                    &ldquo;I review every placement record myself and guarantee deterministic criteria are met. Zero backroom negotiations, 100% transparent outcomes.&rdquo;
                   </p>
 
                   <div className="mt-6">

@@ -5,14 +5,13 @@ import {
   FileText,
   GraduationCap,
   Mail,
-  MapPin,
   Phone,
   Trophy,
 } from "lucide-react";
 import { downloadFile } from "../../lib/download";
 import { useToast } from "../../context/ToastContext";
 import { formatDate, formatPackage } from "../../lib/format";
-import { Avatar, Badge, Button, Modal, ProgressBar } from "../ui";
+import { Avatar, Badge, Button, Modal } from "../ui";
 
 export default function StudentDetailModal({ open, onClose, student, onEdit }) {
   const { toast } = useToast();
