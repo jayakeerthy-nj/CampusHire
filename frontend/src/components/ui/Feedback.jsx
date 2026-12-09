@@ -43,7 +43,7 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action, cla
 export function ErrorState({ error, onRetry, className = "" }) {
   return (
     <div className={`flex flex-col items-center justify-center px-6 py-14 text-center ${className}`}>
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-500">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-300">
         <AlertTriangle size={22} />
       </div>
       <h3 className="mt-3.5 font-display text-sm font-bold text-slate-800">Could not load data</h3>

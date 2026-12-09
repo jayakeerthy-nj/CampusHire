@@ -5,7 +5,7 @@ import { downloadFile } from "../../lib/download";
 import { useToast } from "../../context/ToastContext";
 import { formatDate, formatDateTime, formatPackage } from "../../lib/format";
 import { Avatar, Badge, Button, Modal, Select, StatusBadge, Textarea } from "../ui";
-import { APPLICATION_TONES } from "../ui/Badge";
+import { APPLICATION_TONES } from "../../lib/constants";
 
 export default function ApplicationDetailModal({
   application,

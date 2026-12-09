@@ -24,7 +24,8 @@ def _bootstrap_dataset():
 
 
 if __name__ == "__main__":
+    port = int(os.getenv("PORT", 5002))
     # Avoid running twice when Werkzeug's debug reloader spawns a child process.
     if not app.config.get("DEBUG") or os.environ.get("WERKZEUG_RUN_MAIN") == "true":
         _bootstrap_dataset()
-    app.run(host="0.0.0.0", port=5002, debug=app.config.get("DEBUG", False))
+    app.run(host="0.0.0.0", port=port, debug=app.config.get("DEBUG", False))

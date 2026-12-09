@@ -262,7 +262,7 @@ export default function Jobs() {
             return (
               <Card
                 key={job.id}
-                className="group flex cursor-pointer flex-col transition hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift"
+                className="group flex cursor-pointer flex-col transition hover:-translate-y-0.5 hover:border-brand-500/40 hover:shadow-lift"
                 padded={false}
                 onClick={() => setDetailId(job.id)}
               >
@@ -270,12 +270,12 @@ export default function Jobs() {
                   <Avatar name={job.company?.name} size="md" square />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="truncate text-[11.5px] font-semibold text-brand-600">
+                      <p className="truncate text-[11.5px] font-semibold text-brand-400">
                         {job.company?.name}
                       </p>
                       <JobStatusBadge status={job.status} />
                     </div>
-                    <h3 className="mt-0.5 line-clamp-1 font-display text-[15px] font-bold text-slate-900 group-hover:text-brand-700">
+                    <h3 className="mt-0.5 line-clamp-1 font-display text-[15px] font-bold text-slate-900 group-hover:text-brand-300">
                       {job.title}
                     </h3>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">

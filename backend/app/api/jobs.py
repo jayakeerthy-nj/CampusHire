@@ -51,10 +51,20 @@ def _apply_eligibility(job: JobOpportunity, raw):
 
     criteria = job.eligibility or EligibilityCriteria()
     criteria.min_cgpa = number(
-        raw, "min_cgpa", default=float(criteria.min_cgpa or 0), minimum=0, maximum=10
+        raw,
+        "min_cgpa",
+        required="min_cgpa" in raw,
+        default=float(criteria.min_cgpa or 0),
+        minimum=0,
+        maximum=10,
     )
     criteria.max_backlogs = integer(
-        raw, "max_backlogs", default=criteria.max_backlogs or 0, minimum=0, maximum=50
+        raw,
+        "max_backlogs",
+        required="max_backlogs" in raw,
+        default=criteria.max_backlogs or 0,
+        minimum=0,
+        maximum=50,
     )
     branches = string_list(raw, "allowed_branches")
     if branches is not None:
@@ -95,9 +105,11 @@ def _apply_job_fields(job: JobOpportunity, data: dict, *, creating=False):
             data, "package_lpa", required=creating, minimum=0, maximum=200
         )
     if creating or "openings" in data:
-        job.openings = integer(data, "openings", default=1, minimum=1, maximum=1000)
+        job.openings = integer(
+            data, "openings", required="openings" in data, default=1, minimum=1, maximum=1000
+        )
     if creating or "deadline" in data:
-        job.deadline = parse_datetime(data, "deadline", required=creating)
+        job.deadline = parse_datetime(data, "deadline", required=creating or "deadline" in data)
     if "status" in data:
         job.status = one_of(data, "status", JOB_STATUSES, default="Open")
     if "eligibility" in data or creating:

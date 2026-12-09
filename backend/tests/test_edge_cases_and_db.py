@@ -143,3 +143,39 @@ def test_legacy_dataset_auto_upgrades_to_bmsit(app):
             "Yadav Infotech",
             "New Udupi Group Of Hotels",
         }
+
+
+def test_job_non_nullable_empty_fields_return_422_not_500(app, client, company_headers, job_id):
+    for bad_payload in (
+        {"openings": ""},
+        {"openings": None},
+        {"deadline": ""},
+        {"eligibility": {"min_cgpa": ""}},
+        {"eligibility": {"max_backlogs": None}},
+    ):
+        res = client.put(f"/api/jobs/{job_id}", json=bad_payload, headers=company_headers)
+        assert res.status_code == 422, f"Expected 422 for {bad_payload}, got {res.status_code}"
+        assert res.get_json()["error"]["code"] == "validation_error"
+
+
+def test_student_resume_upload_and_download_flow(client, student_headers, admin_headers):
+    me = client.get("/api/students/me", headers=student_headers).get_json()["data"]
+    assert me["has_resume"] is False
+
+    pdf_bytes = b"%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF"
+    upload = client.post(
+        "/api/students/me/resume",
+        headers=student_headers,
+        data={"resume": (io.BytesIO(pdf_bytes), "my_resume.pdf")},
+        content_type="multipart/form-data",
+    )
+    assert upload.status_code == 201
+    assert upload.get_json()["data"]["has_resume"] is True
+
+    download = client.get(f"/api/students/{me['id']}/resume", headers=student_headers)
+    assert download.status_code == 200
+    assert download.data == pdf_bytes
+
+    admin_dl = client.get(f"/api/students/{me['id']}/resume", headers=admin_headers)
+    assert admin_dl.status_code == 200
+    assert admin_dl.data == pdf_bytes

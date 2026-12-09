@@ -22,6 +22,17 @@ api.interceptors.request.use((config) => {
   // If in 1-Click Demo session, serve mock responses directly with zero network delay
   if (token === "demo-preview-token" && !config.url?.includes("/auth/login")) {
     const resolved = resolveMockResponse(config.url, config.method, config.params, config.data);
+    if (resolved !== null && resolved.blobData !== undefined) {
+      config.adapter = () =>
+        Promise.resolve({
+          data: new Blob([resolved.blobData], { type: "application/pdf" }),
+          status: 200,
+          statusText: "OK",
+          headers: { "content-type": "application/pdf" },
+          config,
+        });
+      return config;
+    }
     if (resolved !== null && resolved.data !== undefined) {
       const meta =
         resolved.meta ??

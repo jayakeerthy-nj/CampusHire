@@ -179,7 +179,7 @@ export default function StudentDashboard() {
                 <Link
                   key={job.id}
                   to={`/jobs?job=${job.id}`}
-                  className="group flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 p-3.5 transition hover:border-brand-300 hover:bg-brand-50/30"
+                  className="group flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3.5 transition hover:border-brand-500/40 hover:bg-white/[0.05]"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-50 text-navy-700">
                     <Building2 size={18} />
@@ -247,9 +247,9 @@ export default function StudentDashboard() {
               <div key={check.label} className="flex items-center gap-2 text-[12px]">
                 <CheckCircle2
                   size={14}
-                  className={check.done ? "text-emerald-500" : "text-slate-300"}
+                  className={check.done ? "text-emerald-400" : "text-slate-600"}
                 />
-                <span className={check.done ? "text-slate-600" : "text-slate-400"}>{check.label}</span>
+                <span className={check.done ? "text-slate-300" : "text-slate-500"}>{check.label}</span>
               </div>
             ))}
           </div>

@@ -275,7 +275,7 @@ export default function CompanyDashboard() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="truncate text-[13px] font-semibold text-slate-800 group-hover:text-brand-700">
+                      <p className="truncate text-[13px] font-semibold text-slate-800 group-hover:text-brand-300">
                         {job.title}
                       </p>
                       <p className="mt-0.5 text-[11px] text-slate-500">

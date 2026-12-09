@@ -47,14 +47,14 @@ export default function Modal({
         aria-label={title}
         className={`relative z-10 max-h-[92vh] w-full animate-scale-in overflow-hidden rounded-t-2xl bg-slate-100 shadow-2xl sm:rounded-2xl ${SIZES[size]}`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-300/60 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 px-6 py-4">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900">{title}</h2>
             {description && <p className="mt-0.5 text-[13px] text-slate-500">{description}</p>}
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-200/60 hover:text-slate-800"
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white"
             aria-label="Close dialog"
           >
             <X size={18} />
@@ -62,7 +62,7 @@ export default function Modal({
         </div>
         <div className="max-h-[calc(92vh-9rem)] overflow-y-auto px-6 py-5">{children}</div>
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-slate-300/60 bg-slate-200/40 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-end gap-2.5 border-t border-white/10 bg-[#0e1017] px-6 py-4">
             {footer}
           </div>
         )}

@@ -4,7 +4,7 @@ import api, { tokenStore } from "../lib/api";
 const USER_KEY = "campushire_user";
 const AuthContext = createContext(null);
 
-export const DEMO_FALLBACKS = {
+const DEMO_FALLBACKS = {
   "admin@campushire.edu": {
     id: 1,
     email: "admin@campushire.edu",

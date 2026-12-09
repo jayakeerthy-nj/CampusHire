@@ -264,7 +264,7 @@ export default function Students() {
                       <div className="flex items-center justify-end gap-1">
                         <button
                           onClick={() => setSelected(student)}
-                          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-brand-50 hover:text-brand-600"
+                          className="rounded-lg p-1.5 text-slate-400 transition hover:bg-brand-500/15 hover:text-brand-300"
                           title="View profile"
                         >
                           <Eye size={15} />

@@ -1,3 +1,5 @@
+import { APPLICATION_TONES, JOB_TONES } from "../../lib/constants";
+
 const TONES = {
   neutral: "bg-white/5 text-slate-300 border border-white/10",
   brand: "bg-brand-500/10 text-brand-300 border border-brand-500/25",
@@ -27,21 +29,6 @@ export default function Badge({ children, tone = "neutral", dot = false, classNa
     </span>
   );
 }
-
-export const APPLICATION_TONES = {
-  Applied: "neutral",
-  "Under Review": "brand",
-  Shortlisted: "brand",
-  Interview: "brand",
-  Selected: "emerald",
-  Rejected: "rose",
-};
-
-export const JOB_TONES = {
-  Open: "emerald",
-  Closed: "neutral",
-  Draft: "neutral",
-};
 
 export function StatusBadge({ status, className = "" }) {
   return (
